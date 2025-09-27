@@ -1,0 +1,956 @@
+{
+	"id": "3de5f747-be8a-4631-8ea7-b1ffa002ef2b",
+	"name": "ServeRest",
+	"timestamp": "2025-09-05T15:52:24.944Z",
+	"collection_id": "47964470-476fc437-2e0c-427b-ad9c-409730947ccb",
+	"folder_id": 0,
+	"environment_id": "47964470-6581c0f0-b555-45d7-9205-07f7f06b0e97",
+	"totalPass": 84,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2025-09-05T15:52:16.987Z",
+	"totalFail": 5,
+	"results": [
+		{
+			"id": "8f55fbf3-cff6-46c8-b9dd-0908f023b661",
+			"name": "login",
+			"url": "https://compassuol.serverest.dev/login",
+			"time": 1031,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Status code é válido (200,201,204,400,401,403)": true,
+				"Resposta não está vazia": true,
+				"Tempo de resposta < 2s": true,
+				"Content-Type é JSON": true,
+				"Response status code is 200": false,
+				"Response has required fields": false,
+				"Message is a non-empty string": true,
+				"Authorization token format is valid": false,
+				"Response time is less than 200ms": false
+			},
+			"testPassFailCounts": {
+				"Status code é válido (200,201,204,400,401,403)": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Resposta não está vazia": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Tempo de resposta < 2s": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type é JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response status code is 200": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Response has required fields": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Message is a non-empty string": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Authorization token format is valid": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Response time is less than 200ms": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				1031
+			],
+			"allTests": [
+				{
+					"Status code é válido (200,201,204,400,401,403)": true,
+					"Resposta não está vazia": true,
+					"Tempo de resposta < 2s": true,
+					"Content-Type é JSON": true,
+					"Response status code is 200": false,
+					"Response has required fields": false,
+					"Message is a non-empty string": true,
+					"Authorization token format is valid": false,
+					"Response time is less than 200ms": false
+				}
+			]
+		},
+		{
+			"id": "0be0dcec-d592-4f73-9aed-469ede57a0ba",
+			"name": "Buscar usuário por ID",
+			"url": "https://compassuol.serverest.dev/usuarios/I53ixU5ZQvDUBwih",
+			"time": 216,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Status code é válido (200,201,204,400,401,403)": true,
+				"Resposta não está vazia": true,
+				"Tempo de resposta < 2s": true,
+				"Content-Type é JSON": true
+			},
+			"testPassFailCounts": {
+				"Status code é válido (200,201,204,400,401,403)": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Resposta não está vazia": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Tempo de resposta < 2s": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type é JSON": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				216
+			],
+			"allTests": [
+				{
+					"Status code é válido (200,201,204,400,401,403)": true,
+					"Resposta não está vazia": true,
+					"Tempo de resposta < 2s": true,
+					"Content-Type é JSON": true
+				}
+			]
+		},
+		{
+			"id": "c59dadfa-5cbe-4e72-984a-85ba3cf6e564",
+			"name": "Excluir Usuário",
+			"url": "https://compassuol.serverest.dev/usuarios/tqccGwLZ6ef7MrbM",
+			"time": 218,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code é válido (200,201,204,400,401,403)": true,
+				"Resposta não está vazia": true,
+				"Tempo de resposta < 2s": true,
+				"Content-Type é JSON": true
+			},
+			"testPassFailCounts": {
+				"Status code é válido (200,201,204,400,401,403)": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Resposta não está vazia": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Tempo de resposta < 2s": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type é JSON": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				218
+			],
+			"allTests": [
+				{
+					"Status code é válido (200,201,204,400,401,403)": true,
+					"Resposta não está vazia": true,
+					"Tempo de resposta < 2s": true,
+					"Content-Type é JSON": true
+				}
+			]
+		},
+		{
+			"id": "115f154c-8a65-4729-993d-ce6134cdb36a",
+			"name": "Editar usuário",
+			"url": "https://compassuol.serverest.dev/usuarios/2x7clL87OSt6Dhwj",
+			"time": 241,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Status code é válido (200,201,204,400,401,403)": true,
+				"Resposta não está vazia": true,
+				"Tempo de resposta < 2s": true,
+				"Content-Type é JSON": true
+			},
+			"testPassFailCounts": {
+				"Status code é válido (200,201,204,400,401,403)": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Resposta não está vazia": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Tempo de resposta < 2s": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type é JSON": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				241
+			],
+			"allTests": [
+				{
+					"Status code é válido (200,201,204,400,401,403)": true,
+					"Resposta não está vazia": true,
+					"Tempo de resposta < 2s": true,
+					"Content-Type é JSON": true
+				}
+			]
+		},
+		{
+			"id": "18248378-d658-41a0-95da-0b491ad83769",
+			"name": "Buscar usuário por lista",
+			"url": "https://compassuol.serverest.dev/usuarios",
+			"time": 225,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code é válido (200,201,204,400,401,403)": true,
+				"Resposta não está vazia": true,
+				"Tempo de resposta < 2s": true,
+				"Content-Type é JSON": true,
+				"Response status code is 200": true,
+				"Response has required fields: quantidade and usuarios": true,
+				"Validate that the usuarios array contains objects with the expected fields": true,
+				"Email is in a valid format": true,
+				"Quantidade is a non-negative integer": true
+			},
+			"testPassFailCounts": {
+				"Status code é válido (200,201,204,400,401,403)": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Resposta não está vazia": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Tempo de resposta < 2s": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type é JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has required fields: quantidade and usuarios": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Validate that the usuarios array contains objects with the expected fields": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Email is in a valid format": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Quantidade is a non-negative integer": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				225
+			],
+			"allTests": [
+				{
+					"Status code é válido (200,201,204,400,401,403)": true,
+					"Resposta não está vazia": true,
+					"Tempo de resposta < 2s": true,
+					"Content-Type é JSON": true,
+					"Response status code is 200": true,
+					"Response has required fields: quantidade and usuarios": true,
+					"Validate that the usuarios array contains objects with the expected fields": true,
+					"Email is in a valid format": true,
+					"Quantidade is a non-negative integer": true
+				}
+			]
+		},
+		{
+			"id": "478b2a08-9a69-4cf5-94b1-5c9ad0ecce5b",
+			"name": "Cadastrar usuário",
+			"url": "https://compassuol.serverest.dev/usuarios",
+			"time": 241,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Status code é válido (200,201,204,400,401,403)": true,
+				"Resposta não está vazia": true,
+				"Tempo de resposta < 2s": true,
+				"Content-Type é JSON": true
+			},
+			"testPassFailCounts": {
+				"Status code é válido (200,201,204,400,401,403)": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Resposta não está vazia": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Tempo de resposta < 2s": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type é JSON": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				241
+			],
+			"allTests": [
+				{
+					"Status code é válido (200,201,204,400,401,403)": true,
+					"Resposta não está vazia": true,
+					"Tempo de resposta < 2s": true,
+					"Content-Type é JSON": true
+				}
+			]
+		},
+		{
+			"id": "846448b2-a296-4b81-87ac-1cd4793de4ff",
+			"name": "Buscar produto por ID",
+			"url": "https://compassuol.serverest.dev/produtos/BeeJh5lz3k6kSIzA",
+			"time": 270,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code é válido (200,201,204,400,401,403)": true,
+				"Resposta não está vazia": true,
+				"Tempo de resposta < 2s": true,
+				"Content-Type é JSON": true,
+				"Response status code is 200": true,
+				"Response has the required fields": true,
+				"Preco is a non-negative number": true,
+				"Nome is a non-empty string": true,
+				"Response time is less than 200ms": false
+			},
+			"testPassFailCounts": {
+				"Status code é válido (200,201,204,400,401,403)": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Resposta não está vazia": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Tempo de resposta < 2s": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type é JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has the required fields": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Preco is a non-negative number": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Nome is a non-empty string": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is less than 200ms": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				270
+			],
+			"allTests": [
+				{
+					"Status code é válido (200,201,204,400,401,403)": true,
+					"Resposta não está vazia": true,
+					"Tempo de resposta < 2s": true,
+					"Content-Type é JSON": true,
+					"Response status code is 200": true,
+					"Response has the required fields": true,
+					"Preco is a non-negative number": true,
+					"Nome is a non-empty string": true,
+					"Response time is less than 200ms": false
+				}
+			]
+		},
+		{
+			"id": "fec0f135-91dc-4009-907a-b5fd1fee2367",
+			"name": "Excluir produto",
+			"url": "https://compassuol.serverest.dev/produtos/CwwmhINyP1CLLTjG",
+			"time": 219,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Status code é válido (200,201,204,400,401,403)": true,
+				"Resposta não está vazia": true,
+				"Tempo de resposta < 2s": true,
+				"Content-Type é JSON": true
+			},
+			"testPassFailCounts": {
+				"Status code é válido (200,201,204,400,401,403)": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Resposta não está vazia": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Tempo de resposta < 2s": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type é JSON": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				219
+			],
+			"allTests": [
+				{
+					"Status code é válido (200,201,204,400,401,403)": true,
+					"Resposta não está vazia": true,
+					"Tempo de resposta < 2s": true,
+					"Content-Type é JSON": true
+				}
+			]
+		},
+		{
+			"id": "1d157143-8d03-4a2e-b8e3-6e78861c1f2f",
+			"name": "Editar produto",
+			"url": "https://compassuol.serverest.dev/produtos/BeeJh5lz3k6kSIzA",
+			"time": 239,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Status code é válido (200,201,204,400,401,403)": true,
+				"Resposta não está vazia": true,
+				"Tempo de resposta < 2s": true,
+				"Content-Type é JSON": true
+			},
+			"testPassFailCounts": {
+				"Status code é válido (200,201,204,400,401,403)": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Resposta não está vazia": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Tempo de resposta < 2s": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type é JSON": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				239
+			],
+			"allTests": [
+				{
+					"Status code é válido (200,201,204,400,401,403)": true,
+					"Resposta não está vazia": true,
+					"Tempo de resposta < 2s": true,
+					"Content-Type é JSON": true
+				}
+			]
+		},
+		{
+			"id": "ea09c6b2-a398-4430-af81-5d45285b6e88",
+			"name": "Listar produtos cadastrados",
+			"url": "https://compassuol.serverest.dev/produtos",
+			"time": 236,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code é válido (200,201,204,400,401,403)": true,
+				"Resposta não está vazia": true,
+				"Tempo de resposta < 2s": true,
+				"Content-Type é JSON": true,
+				"Response status code is 200": true,
+				"Response has the required fields: quantidade and produtos": true,
+				"Products array is not empty when quantidade is greater than 0": true,
+				"Each product has a valid _id": true,
+				"Price is a non-negative number": true
+			},
+			"testPassFailCounts": {
+				"Status code é válido (200,201,204,400,401,403)": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Resposta não está vazia": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Tempo de resposta < 2s": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type é JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has the required fields: quantidade and produtos": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Products array is not empty when quantidade is greater than 0": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Each product has a valid _id": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Price is a non-negative number": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				236
+			],
+			"allTests": [
+				{
+					"Status code é válido (200,201,204,400,401,403)": true,
+					"Resposta não está vazia": true,
+					"Tempo de resposta < 2s": true,
+					"Content-Type é JSON": true,
+					"Response status code is 200": true,
+					"Response has the required fields: quantidade and produtos": true,
+					"Products array is not empty when quantidade is greater than 0": true,
+					"Each product has a valid _id": true,
+					"Price is a non-negative number": true
+				}
+			]
+		},
+		{
+			"id": "b3c5d3d2-2948-450c-abfe-fcd9f10b73a5",
+			"name": "Cadastrar produto",
+			"url": "https://compassuol.serverest.dev/produtos",
+			"time": 227,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Status code é válido (200,201,204,400,401,403)": true,
+				"Resposta não está vazia": true,
+				"Tempo de resposta < 2s": true,
+				"Content-Type é JSON": true
+			},
+			"testPassFailCounts": {
+				"Status code é válido (200,201,204,400,401,403)": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Resposta não está vazia": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Tempo de resposta < 2s": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type é JSON": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				227
+			],
+			"allTests": [
+				{
+					"Status code é válido (200,201,204,400,401,403)": true,
+					"Resposta não está vazia": true,
+					"Tempo de resposta < 2s": true,
+					"Content-Type é JSON": true
+				}
+			]
+		},
+		{
+			"id": "b476b632-e018-43ee-a65b-ae7bb3f141c9",
+			"name": "Buscar carrinho por ID",
+			"url": "https://compassuol.serverest.dev/carrinhos/qbMqntef4iTOwWfs",
+			"time": 215,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Status code é válido (200,201,204,400,401,403)": true,
+				"Resposta não está vazia": true,
+				"Tempo de resposta < 2s": true,
+				"Content-Type é JSON": true
+			},
+			"testPassFailCounts": {
+				"Status code é válido (200,201,204,400,401,403)": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Resposta não está vazia": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Tempo de resposta < 2s": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type é JSON": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				215
+			],
+			"allTests": [
+				{
+					"Status code é válido (200,201,204,400,401,403)": true,
+					"Resposta não está vazia": true,
+					"Tempo de resposta < 2s": true,
+					"Content-Type é JSON": true
+				}
+			]
+		},
+		{
+			"id": "9bbb9961-1d0a-4a8a-b917-95fae2726ff9",
+			"name": "Excluir carrinho",
+			"url": "https://compassuol.serverest.dev/carrinhos/concluir-compra",
+			"time": 348,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Status code é válido (200,201,204,400,401,403)": true,
+				"Resposta não está vazia": true,
+				"Tempo de resposta < 2s": true,
+				"Content-Type é JSON": true
+			},
+			"testPassFailCounts": {
+				"Status code é válido (200,201,204,400,401,403)": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Resposta não está vazia": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Tempo de resposta < 2s": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type é JSON": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				348
+			],
+			"allTests": [
+				{
+					"Status code é válido (200,201,204,400,401,403)": true,
+					"Resposta não está vazia": true,
+					"Tempo de resposta < 2s": true,
+					"Content-Type é JSON": true
+				}
+			]
+		},
+		{
+			"id": "42be14fd-68e7-4ed7-8ea1-43702210ecb5",
+			"name": "Excluir carrinho e retornar produtos para estoque",
+			"url": "https://compassuol.serverest.dev/carrinhos/cancelar-compra",
+			"time": 252,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Status code é válido (200,201,204,400,401,403)": true,
+				"Resposta não está vazia": true,
+				"Tempo de resposta < 2s": true,
+				"Content-Type é JSON": true
+			},
+			"testPassFailCounts": {
+				"Status code é válido (200,201,204,400,401,403)": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Resposta não está vazia": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Tempo de resposta < 2s": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type é JSON": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				252
+			],
+			"allTests": [
+				{
+					"Status code é válido (200,201,204,400,401,403)": true,
+					"Resposta não está vazia": true,
+					"Tempo de resposta < 2s": true,
+					"Content-Type é JSON": true
+				}
+			]
+		},
+		{
+			"id": "b84fe886-a1a6-42bd-855e-981c5a7f389a",
+			"name": "Listar carrinhos cadastrados",
+			"url": "https://compassuol.serverest.dev/carrinhos",
+			"time": 215,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code é válido (200,201,204,400,401,403)": true,
+				"Resposta não está vazia": true,
+				"Tempo de resposta < 2s": true,
+				"Content-Type é JSON": true,
+				"Response status code is 200": true,
+				"Response contains required fields": true,
+				"Carrinhos should be an array": true,
+				"Each product in 'produtos' has valid fields": true,
+				"Validate that 'precoTotal' and 'quantidadeTotal' are non-negative numbers": true
+			},
+			"testPassFailCounts": {
+				"Status code é válido (200,201,204,400,401,403)": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Resposta não está vazia": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Tempo de resposta < 2s": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type é JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response contains required fields": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Carrinhos should be an array": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Each product in 'produtos' has valid fields": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Validate that 'precoTotal' and 'quantidadeTotal' are non-negative numbers": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				215
+			],
+			"allTests": [
+				{
+					"Status code é válido (200,201,204,400,401,403)": true,
+					"Resposta não está vazia": true,
+					"Tempo de resposta < 2s": true,
+					"Content-Type é JSON": true,
+					"Response status code is 200": true,
+					"Response contains required fields": true,
+					"Carrinhos should be an array": true,
+					"Each product in 'produtos' has valid fields": true,
+					"Validate that 'precoTotal' and 'quantidadeTotal' are non-negative numbers": true
+				}
+			]
+		},
+		{
+			"id": "fd0c5ae1-ce41-4bce-b053-b5d672bfc79e",
+			"name": "Cadastrar carrinho",
+			"url": "https://compassuol.serverest.dev/carrinhos",
+			"time": 215,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Status code é válido (200,201,204,400,401,403)": true,
+				"Resposta não está vazia": true,
+				"Tempo de resposta < 2s": true,
+				"Content-Type é JSON": true
+			},
+			"testPassFailCounts": {
+				"Status code é válido (200,201,204,400,401,403)": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Resposta não está vazia": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Tempo de resposta < 2s": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type é JSON": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				215
+			],
+			"allTests": [
+				{
+					"Status code é válido (200,201,204,400,401,403)": true,
+					"Resposta não está vazia": true,
+					"Tempo de resposta < 2s": true,
+					"Content-Type é JSON": true
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 4608,
+	"collection": {
+		"requests": [
+			{
+				"id": "8f55fbf3-cff6-46c8-b9dd-0908f023b661",
+				"method": "POST"
+			},
+			{
+				"id": "0be0dcec-d592-4f73-9aed-469ede57a0ba",
+				"method": "GET"
+			},
+			{
+				"id": "c59dadfa-5cbe-4e72-984a-85ba3cf6e564",
+				"method": "DELETE"
+			},
+			{
+				"id": "115f154c-8a65-4729-993d-ce6134cdb36a",
+				"method": "PUT"
+			},
+			{
+				"id": "18248378-d658-41a0-95da-0b491ad83769",
+				"method": "GET"
+			},
+			{
+				"id": "478b2a08-9a69-4cf5-94b1-5c9ad0ecce5b",
+				"method": "POST"
+			},
+			{
+				"id": "846448b2-a296-4b81-87ac-1cd4793de4ff",
+				"method": "GET"
+			},
+			{
+				"id": "fec0f135-91dc-4009-907a-b5fd1fee2367",
+				"method": "DELETE"
+			},
+			{
+				"id": "1d157143-8d03-4a2e-b8e3-6e78861c1f2f",
+				"method": "PUT"
+			},
+			{
+				"id": "ea09c6b2-a398-4430-af81-5d45285b6e88",
+				"method": "GET"
+			},
+			{
+				"id": "b3c5d3d2-2948-450c-abfe-fcd9f10b73a5",
+				"method": "POST"
+			},
+			{
+				"id": "b476b632-e018-43ee-a65b-ae7bb3f141c9",
+				"method": "GET"
+			},
+			{
+				"id": "9bbb9961-1d0a-4a8a-b917-95fae2726ff9",
+				"method": "DELETE"
+			},
+			{
+				"id": "42be14fd-68e7-4ed7-8ea1-43702210ecb5",
+				"method": "DELETE"
+			},
+			{
+				"id": "b84fe886-a1a6-42bd-855e-981c5a7f389a",
+				"method": "GET"
+			},
+			{
+				"id": "fd0c5ae1-ce41-4bce-b053-b5d672bfc79e",
+				"method": "POST"
+			}
+		]
+	}
+}

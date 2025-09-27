@@ -1,0 +1,4224 @@
+{
+	"info": {
+		"_postman_id": "476fc437-2e0c-427b-ad9c-409730947ccb",
+		"name": "ServeRest",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47964470"
+	},
+	"item": [
+		{
+			"name": "login",
+			"item": [
+				{
+					"name": "login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {",
+									"    pm.expect(pm.response.status).to.equal(200);",
+									"});",
+									"",
+									"",
+									"pm.test(\"Response has required fields\", function () {",
+									"    const responseData = pm.response.json();",
+									"    ",
+									"    pm.expect(responseData).to.be.an('object');",
+									"    pm.expect(responseData).to.have.all.keys('message', 'authorization');",
+									"});",
+									"",
+									"",
+									"pm.test(\"Message is a non-empty string\", function () {",
+									"    const responseData = pm.response.json();",
+									"    ",
+									"    pm.expect(responseData).to.be.an('object');",
+									"    pm.expect(responseData.message).to.exist.and.to.be.a('string').and.to.have.lengthOf.at.least(1, \"Message should not be empty\");",
+									"});",
+									"",
+									"",
+									"pm.test(\"Authorization token format is valid\", function () {",
+									"    const responseData = pm.response.json();",
+									"    ",
+									"    pm.expect(responseData).to.be.an('object');",
+									"    pm.expect(responseData.authorization).to.exist.and.to.match(/^Bearer\\s.+/, \"Authorization token should start with 'Bearer '\");",
+									"});",
+									"",
+									"",
+									"pm.test(\"Response time is less than 200ms\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(200);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"lazaroteste@gmail.com.br\",\r\n  \"password\": \"teste123\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL_BASE}}/login",
+							"host": [
+								"{{URL_BASE}}"
+							],
+							"path": [
+								"login"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "caminho feliz",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"email\": \"felipe03teste@qa.com.br\",\r\n  \"password\": \"123456\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL_BASE}}/login",
+									"host": [
+										"{{URL_BASE}}"
+									],
+									"path": [
+										"login"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "Text",
+							"header": [
+								{
+									"key": "access-control-allow-origin",
+									"value": "*"
+								},
+								{
+									"key": "x-dns-prefetch-control",
+									"value": "off"
+								},
+								{
+									"key": "x-frame-options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "strict-transport-security",
+									"value": "max-age=15552000; includeSubDomains"
+								},
+								{
+									"key": "x-download-options",
+									"value": "noopen"
+								},
+								{
+									"key": "x-content-type-options",
+									"value": "nosniff"
+								},
+								{
+									"key": "x-xss-protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "content-type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "x-cloud-trace-context",
+									"value": "1136fa22df7266ce9eea0d74cc2775d1"
+								},
+								{
+									"key": "date",
+									"value": "Wed, 03 Sep 2025 18:13:25 GMT"
+								},
+								{
+									"key": "server",
+									"value": "Google Frontend"
+								},
+								{
+									"key": "Content-Length",
+									"value": "280"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Login realizado com sucesso\",\n    \"authorization\": \"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImZlbGlwZTAzdGVzdGVAcWEuY29tLmJyIiwicGFzc3dvcmQiOiIxMjM0NTYiLCJpYXQiOjE3NTY5MjMyMDUsImV4cCI6MTc1NjkyMzgwNX0.7KpyqJzFPHHyP1A3S0FZ3-uejkdoCy-A9scTyEQu7eI\"\n}"
+						},
+						{
+							"name": "Email e/ou senha inválidos",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"email\": \"lazaroteste@qa.com.br\",\n  \"password\": \"teste123\"\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL_BASE}}/login",
+									"host": [
+										"{{URL_BASE}}"
+									],
+									"path": [
+										"login"
+									]
+								}
+							},
+							"status": "Unauthorized",
+							"code": 401,
+							"_postman_previewlanguage": "Text",
+							"header": [
+								{
+									"key": "access-control-allow-origin",
+									"value": "*"
+								},
+								{
+									"key": "x-dns-prefetch-control",
+									"value": "off"
+								},
+								{
+									"key": "x-frame-options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "strict-transport-security",
+									"value": "max-age=15552000; includeSubDomains"
+								},
+								{
+									"key": "x-download-options",
+									"value": "noopen"
+								},
+								{
+									"key": "x-content-type-options",
+									"value": "nosniff"
+								},
+								{
+									"key": "x-xss-protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "content-type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "x-cloud-trace-context",
+									"value": "963eda75d3c44197bc28c4d8b90b4003;o=1"
+								},
+								{
+									"key": "date",
+									"value": "Tue, 02 Sep 2025 17:16:22 GMT"
+								},
+								{
+									"key": "server",
+									"value": "Google Frontend"
+								},
+								{
+									"key": "Content-Length",
+									"value": "48"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Email e/ou senha inválidos\"\n}"
+						}
+					]
+				}
+			],
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							"console.log(pm.info.requestName)"
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "usuarios",
+			"item": [
+				{
+					"name": "{_id}",
+					"item": [
+						{
+							"name": "Buscar usuário por ID",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{URL_BASE}}/usuarios/I53ixU5ZQvDUBwih",
+									"host": [
+										"{{URL_BASE}}"
+									],
+									"path": [
+										"usuarios",
+										"I53ixU5ZQvDUBwih"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Usuário não encontrado",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{URL_BASE}}/2x7clL87OSt6Dhwk",
+											"host": [
+												"{{URL_BASE}}"
+											],
+											"path": [
+												"2x7clL87OSt6Dhwk"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "Text",
+									"header": [
+										{
+											"key": "access-control-allow-origin",
+											"value": "*"
+										},
+										{
+											"key": "x-dns-prefetch-control",
+											"value": "off"
+										},
+										{
+											"key": "x-frame-options",
+											"value": "SAMEORIGIN"
+										},
+										{
+											"key": "strict-transport-security",
+											"value": "max-age=15552000; includeSubDomains"
+										},
+										{
+											"key": "x-download-options",
+											"value": "noopen"
+										},
+										{
+											"key": "x-content-type-options",
+											"value": "nosniff"
+										},
+										{
+											"key": "x-xss-protection",
+											"value": "1; mode=block"
+										},
+										{
+											"key": "content-type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "x-cloud-trace-context",
+											"value": "85f94b02e6830cfaa0a0c3ff59f3f7ad;o=1"
+										},
+										{
+											"key": "date",
+											"value": "Tue, 02 Sep 2025 18:03:03 GMT"
+										},
+										{
+											"key": "server",
+											"value": "Google Frontend"
+										},
+										{
+											"key": "Content-Length",
+											"value": "150"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"nome\": \"Lazaro\",\n    \"email\": \"lazaroteste@qa.com.br\",\n    \"password\": \"teste123\",\n    \"administrador\": \"true\",\n    \"_id\": \"2x7clL87OSt6Dhwk\"\n}"
+								},
+								{
+									"name": "Usuário encontrado",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{URL_BASE}}/usuarios/smvz3nNKYuXL9iCU",
+											"host": [
+												"{{URL_BASE}}"
+											],
+											"path": [
+												"usuarios",
+												"smvz3nNKYuXL9iCU"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "access-control-allow-origin",
+											"value": "*"
+										},
+										{
+											"key": "x-dns-prefetch-control",
+											"value": "off"
+										},
+										{
+											"key": "x-frame-options",
+											"value": "SAMEORIGIN"
+										},
+										{
+											"key": "strict-transport-security",
+											"value": "max-age=15552000; includeSubDomains"
+										},
+										{
+											"key": "x-download-options",
+											"value": "noopen"
+										},
+										{
+											"key": "x-content-type-options",
+											"value": "nosniff"
+										},
+										{
+											"key": "x-xss-protection",
+											"value": "1; mode=block"
+										},
+										{
+											"key": "content-type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "x-cloud-trace-context",
+											"value": "5b3672ee3fde704cba7421b728d60978;o=1"
+										},
+										{
+											"key": "date",
+											"value": "Thu, 04 Sep 2025 20:31:06 GMT"
+										},
+										{
+											"key": "server",
+											"value": "Google Frontend"
+										},
+										{
+											"key": "Content-Length",
+											"value": "156"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"nome\": \"Lazaro033\",\n    \"email\": \"lazaroteste033@qa.com.br\",\n    \"password\": \"teste123\",\n    \"administrador\": \"true\",\n    \"_id\": \"smvz3nNKYuXL9iCU\"\n}"
+								}
+							]
+						},
+						{
+							"name": "Excluir Usuário",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{URL_BASE}}/usuarios/tqccGwLZ6ef7MrbM",
+									"host": [
+										"{{URL_BASE}}"
+									],
+									"path": [
+										"usuarios",
+										"tqccGwLZ6ef7MrbM"
+									]
+								},
+								"description": "Não é permitido excluir usuário com carrinho."
+							},
+							"response": [
+								{
+									"name": "Nenhum registro excluído",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{URL_BASE}}/usuarios/2x7clL87OSt6Dhwk",
+											"host": [
+												"{{URL_BASE}}"
+											],
+											"path": [
+												"usuarios",
+												"2x7clL87OSt6Dhwk"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "Text",
+									"header": [
+										{
+											"key": "access-control-allow-origin",
+											"value": "*"
+										},
+										{
+											"key": "x-dns-prefetch-control",
+											"value": "off"
+										},
+										{
+											"key": "x-frame-options",
+											"value": "SAMEORIGIN"
+										},
+										{
+											"key": "strict-transport-security",
+											"value": "max-age=15552000; includeSubDomains"
+										},
+										{
+											"key": "x-download-options",
+											"value": "noopen"
+										},
+										{
+											"key": "x-content-type-options",
+											"value": "nosniff"
+										},
+										{
+											"key": "x-xss-protection",
+											"value": "1; mode=block"
+										},
+										{
+											"key": "content-type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "x-cloud-trace-context",
+											"value": "209786dd31f6e94170d60c50a07407bf;o=1"
+										},
+										{
+											"key": "date",
+											"value": "Wed, 03 Sep 2025 19:06:06 GMT"
+										},
+										{
+											"key": "server",
+											"value": "Google Frontend"
+										},
+										{
+											"key": "Content-Length",
+											"value": "46"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"message\": \"Nenhum registro excluído\"\n}"
+								},
+								{
+									"name": "usuário com carrinho cadastrado",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{URL_BASE}}/usuarios/tqccGwLZ6ef7MrbM",
+											"host": [
+												"{{URL_BASE}}"
+											],
+											"path": [
+												"usuarios",
+												"tqccGwLZ6ef7MrbM"
+											]
+										}
+									},
+									"status": "Bad Request",
+									"code": 400,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "access-control-allow-origin",
+											"value": "*"
+										},
+										{
+											"key": "x-dns-prefetch-control",
+											"value": "off"
+										},
+										{
+											"key": "x-frame-options",
+											"value": "SAMEORIGIN"
+										},
+										{
+											"key": "strict-transport-security",
+											"value": "max-age=15552000; includeSubDomains"
+										},
+										{
+											"key": "x-download-options",
+											"value": "noopen"
+										},
+										{
+											"key": "x-content-type-options",
+											"value": "nosniff"
+										},
+										{
+											"key": "x-xss-protection",
+											"value": "1; mode=block"
+										},
+										{
+											"key": "content-type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "x-cloud-trace-context",
+											"value": "92cce3d58aa61bb8ce6132e34f1a1f56"
+										},
+										{
+											"key": "date",
+											"value": "Thu, 04 Sep 2025 19:43:57 GMT"
+										},
+										{
+											"key": "server",
+											"value": "Google Frontend"
+										},
+										{
+											"key": "Content-Length",
+											"value": "117"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"message\": \"Não é permitido excluir usuário com carrinho cadastrado\",\n    \"idCarrinho\": \"v79DMBNb1e5PAiD8\"\n}"
+								}
+							]
+						},
+						{
+							"name": "Editar usuário",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"nome\": \"Lazaro44\",\n  \"email\": \"lazaroteste0333@gmail.com.br\",\n  \"password\": \"teste123\",\n  \"administrador\": \"true\"\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL_BASE}}/usuarios/2x7clL87OSt6Dhwj",
+									"host": [
+										"{{URL_BASE}}"
+									],
+									"path": [
+										"usuarios",
+										"2x7clL87OSt6Dhwj"
+									]
+								},
+								"description": "Não é permitido cadastrar usuário com email já utilizado.\nCaso não seja encontrado usuário com o ID informado é realizado novo cadastro ao invés de alteração.\n"
+							},
+							"response": [
+								{
+									"name": "alterado com sucesso",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"nome\": \"Lazaro3\",\n  \"email\": \"lazaroteste@qa.com.br\",\n  \"password\": \"teste123\",\n  \"administrador\": \"true\"\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL_BASE}}/usuarios/2x7clL87OSt6Dhwk",
+											"host": [
+												"{{URL_BASE}}"
+											],
+											"path": [
+												"usuarios",
+												"2x7clL87OSt6Dhwk"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "Text",
+									"header": [
+										{
+											"key": "access-control-allow-origin",
+											"value": "*"
+										},
+										{
+											"key": "x-dns-prefetch-control",
+											"value": "off"
+										},
+										{
+											"key": "x-frame-options",
+											"value": "SAMEORIGIN"
+										},
+										{
+											"key": "strict-transport-security",
+											"value": "max-age=15552000; includeSubDomains"
+										},
+										{
+											"key": "x-download-options",
+											"value": "noopen"
+										},
+										{
+											"key": "x-content-type-options",
+											"value": "nosniff"
+										},
+										{
+											"key": "x-xss-protection",
+											"value": "1; mode=block"
+										},
+										{
+											"key": "content-type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "x-cloud-trace-context",
+											"value": "b3616bc7efc47cf02be3f34541fb2f9e;o=1"
+										},
+										{
+											"key": "date",
+											"value": "Tue, 02 Sep 2025 19:16:15 GMT"
+										},
+										{
+											"key": "server",
+											"value": "Google Frontend"
+										},
+										{
+											"key": "Content-Length",
+											"value": "50"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"message\": \"Registro alterado com sucesso\"\n}"
+								},
+								{
+									"name": "Cadastro realizado com sucesso",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"nome\": \"Lazaro333\",\n  \"email\": \"lazaro1teste@qa.com.br\",\n  \"password\": \"teste123\",\n  \"administrador\": \"true\"\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL_BASE}}/usuarios/2x7clL87OSt6Dhwk",
+											"host": [
+												"{{URL_BASE}}"
+											],
+											"path": [
+												"usuarios",
+												"2x7clL87OSt6Dhwk"
+											]
+										}
+									},
+									"status": "Created",
+									"code": 201,
+									"_postman_previewlanguage": "Text",
+									"header": [
+										{
+											"key": "access-control-allow-origin",
+											"value": "*"
+										},
+										{
+											"key": "x-dns-prefetch-control",
+											"value": "off"
+										},
+										{
+											"key": "x-frame-options",
+											"value": "SAMEORIGIN"
+										},
+										{
+											"key": "strict-transport-security",
+											"value": "max-age=15552000; includeSubDomains"
+										},
+										{
+											"key": "x-download-options",
+											"value": "noopen"
+										},
+										{
+											"key": "x-content-type-options",
+											"value": "nosniff"
+										},
+										{
+											"key": "x-xss-protection",
+											"value": "1; mode=block"
+										},
+										{
+											"key": "content-type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "x-cloud-trace-context",
+											"value": "31b5a8456706d312e4fc8c70e28a4bae"
+										},
+										{
+											"key": "date",
+											"value": "Thu, 04 Sep 2025 18:46:52 GMT"
+										},
+										{
+											"key": "server",
+											"value": "Google Frontend"
+										},
+										{
+											"key": "Content-Length",
+											"value": "82"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"message\": \"Cadastro realizado com sucesso\",\n    \"_id\": \"SJcbmrolXPmwkD34\"\n}"
+								},
+								{
+									"name": "Este email já está sendo usado",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"nome\": \"Lazaro333\",\n  \"email\": \"lazaro1teste@qa.com.br\",\n  \"password\": \"teste123\",\n  \"administrador\": \"true\"\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL_BASE}}/usuarios/2x7clL87OSt6Dhwk",
+											"host": [
+												"{{URL_BASE}}"
+											],
+											"path": [
+												"usuarios",
+												"2x7clL87OSt6Dhwk"
+											]
+										}
+									},
+									"status": "Bad Request",
+									"code": 400,
+									"_postman_previewlanguage": "Text",
+									"header": [
+										{
+											"key": "access-control-allow-origin",
+											"value": "*"
+										},
+										{
+											"key": "x-dns-prefetch-control",
+											"value": "off"
+										},
+										{
+											"key": "x-frame-options",
+											"value": "SAMEORIGIN"
+										},
+										{
+											"key": "strict-transport-security",
+											"value": "max-age=15552000; includeSubDomains"
+										},
+										{
+											"key": "x-download-options",
+											"value": "noopen"
+										},
+										{
+											"key": "x-content-type-options",
+											"value": "nosniff"
+										},
+										{
+											"key": "x-xss-protection",
+											"value": "1; mode=block"
+										},
+										{
+											"key": "content-type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "x-cloud-trace-context",
+											"value": "0e24e0986d0b967ad9cd2c353f24bc01;o=1"
+										},
+										{
+											"key": "date",
+											"value": "Thu, 04 Sep 2025 18:47:29 GMT"
+										},
+										{
+											"key": "server",
+											"value": "Google Frontend"
+										},
+										{
+											"key": "Content-Length",
+											"value": "53"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"message\": \"Este email já está sendo usado\"\n}"
+								}
+							]
+						},
+						{
+							"name": "Buscar usuário por lista",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 200\", function () {",
+											"    pm.expect(pm.response.code).to.equal(200);",
+											"});",
+											"",
+											"",
+											"pm.test(\"Response has required fields: quantidade and usuarios\", function () {",
+											"    const responseData = pm.response.json();",
+											"    ",
+											"    pm.expect(responseData).to.be.an('object');",
+											"    pm.expect(responseData).to.have.all.keys('quantidade', 'usuarios');",
+											"});",
+											"",
+											"",
+											"pm.test(\"Validate that the usuarios array contains objects with the expected fields\", function () {",
+											"    const responseData = pm.response.json();",
+											"    ",
+											"    pm.expect(responseData).to.be.an('object');",
+											"    pm.expect(responseData.usuarios).to.be.an('array');",
+											"",
+											"    responseData.usuarios.forEach(usuario => {",
+											"        pm.expect(usuario).to.be.an('object');",
+											"        pm.expect(usuario).to.have.all.keys('nome', 'email', 'password', 'administrador', '_id');",
+											"    });",
+											"});",
+											"",
+											"",
+											"pm.test(\"Email is in a valid format\", function () {",
+											"    const responseData = pm.response.json();",
+											"    ",
+											"    pm.expect(responseData).to.be.an('object');",
+											"    ",
+											"    responseData.usuarios.forEach(function(user) {",
+											"        pm.expect(user.email).to.exist;",
+											"        pm.expect(user.email).to.match(/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/, \"Email format is invalid\");",
+											"    });",
+											"});",
+											"",
+											"",
+											"pm.test(\"Quantidade is a non-negative integer\", function () {",
+											"    const responseData = pm.response.json();",
+											"    ",
+											"    pm.expect(responseData).to.be.an('object');",
+											"    pm.expect(responseData.quantidade).to.be.a('number').and.to.be.at.least(0, \"Quantidade should be a non-negative integer\");",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{URL_BASE}}/usuarios",
+									"host": [
+										"{{URL_BASE}}"
+									],
+									"path": [
+										"usuarios"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Buscar usuário por lista",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{URL_BASE}}/usuarios",
+											"host": [
+												"{{URL_BASE}}"
+											],
+											"path": [
+												"usuarios"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "access-control-allow-origin",
+											"value": "*"
+										},
+										{
+											"key": "x-dns-prefetch-control",
+											"value": "off"
+										},
+										{
+											"key": "x-frame-options",
+											"value": "SAMEORIGIN"
+										},
+										{
+											"key": "strict-transport-security",
+											"value": "max-age=15552000; includeSubDomains"
+										},
+										{
+											"key": "x-download-options",
+											"value": "noopen"
+										},
+										{
+											"key": "x-content-type-options",
+											"value": "nosniff"
+										},
+										{
+											"key": "x-xss-protection",
+											"value": "1; mode=block"
+										},
+										{
+											"key": "content-type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "x-cloud-trace-context",
+											"value": "25c287b769cd7575be0a4260a092ecd6;o=1"
+										},
+										{
+											"key": "date",
+											"value": "Thu, 04 Sep 2025 19:33:13 GMT"
+										},
+										{
+											"key": "server",
+											"value": "Google Frontend"
+										},
+										{
+											"key": "Content-Length",
+											"value": "18053"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"quantidade\": 83,\n    \"usuarios\": [\n        {\n            \"nome\": \"Fulano da Silva\",\n            \"email\": \"tuiter@qa.com.br\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"0uxuPY0cbmQhpEz1\"\n        },\n        {\n            \"nome\": \"Miss Marianne Thiel\",\n            \"email\": \"Tyra.Paucek@yahoo.com\",\n            \"password\": \"zKhWXB09JtJVqdJ\",\n            \"administrador\": \"true\",\n            \"_id\": \"0wqujRGGHEVyste2\"\n        },\n        {\n            \"nome\": \"Andrew Lubowitz\",\n            \"email\": \"Lukas_Paucek@hotmail.com\",\n            \"password\": \" \",\n            \"administrador\": \"true\",\n            \"_id\": \"14euKY0v2E6eyE3o\"\n        },\n        {\n            \"nome\": \"Fulano\",\n            \"email\": \"fulano@tester.com\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"1WSED09H0YN7EIoX\"\n        },\n        {\n            \"nome\": \"Caso de teste 4\",\n            \"email\": \"fulano@qa.com\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"3MlA6Q4OmHlFI8bO\"\n        },\n        {\n            \"nome\": \"Caso de teste 6\",\n            \"email\": \"Cale_Schmidt63@hotmail.com\",\n            \"password\": \"12345678910\",\n            \"administrador\": \"true\",\n            \"_id\": \"57kxiPA1hPffCvRm\"\n        },\n        {\n            \"nome\": \"zezinho\",\n            \"email\": \"zezinho@compass.com\",\n            \"password\": \"zezaogamer89\",\n            \"administrador\": \"true\",\n            \"_id\": \"6wvoHnmU8s6vP75u\"\n        },\n        {\n            \"nome\": \"Wilbur Lakin\",\n            \"email\": \"Edgar.Hudson2@gmail.com\",\n            \"password\": \"teste\",\n            \"administrador\": \"false\",\n            \"_id\": \"7P9RdfBfyUKMdaZb\"\n        },\n        {\n            \"nome\": \"Usuário Teste 1757008929874\",\n            \"email\": \"usuario1757008929874@teste.com\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"7PPWcBC2O52mffn6\"\n        },\n        {\n            \"nome\": \"Caso de teste 7\",\n            \"email\": \"Jerry15@gmail.com\",\n            \"password\": \"1234\",\n            \"administrador\": \"true\",\n            \"_id\": \"7RFCBwXS4lov4D8P\"\n        },\n        {\n            \"nome\": \"Usuário Teste 1757004817749\",\n            \"email\": \"usuario1757004817749@teste.com\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"7Wca92zD2XDno57y\"\n        },\n        {\n            \"nome\": \"QA User\",\n            \"email\": \"testeteste2@teste.com\",\n            \"password\": \"12345\",\n            \"administrador\": \"true\",\n            \"_id\": \"7eFIhi7fCzbj8V2O\"\n        },\n        {\n            \"nome\": \"Vendedor Teste 12\",\n            \"email\": \"jaACHA@qa.com.br\",\n            \"password\": \"teste123\",\n            \"administrador\": \"true\",\n            \"_id\": \"83PEjI8zPNSiDhlb\"\n        },\n        {\n            \"nome\": \"Usuário Teste 1757004260982\",\n            \"email\": \"usuario1757004260982@teste.com\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"AzmOKyZEo7STIRED\"\n        },\n        {\n            \"nome\": \"Ciclano\",\n            \"email\": \"Ike.Goyette98@yahoo.com\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"BjlWFCxFo4OehdHK\"\n        },\n        {\n            \"nome\": \"Usuário Atualizado 1757009846737\",\n            \"email\": \"usuario1757009846737@teste.com\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"BqQ8LLRRAoUTvFWD\"\n        },\n        {\n            \"nome\": \"Fulano\",\n            \"email\": \"fulaninho@tester.com\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"Dqb03l5iPZ2vN4PH\"\n        },\n        {\n            \"nome\": \"Test da Silva\",\n            \"email\": \"user02@qa.com.br\",\n            \"password\": \"12345678910\",\n            \"administrador\": \"true\",\n            \"_id\": \"EcSu8qsTkSChbOm1\"\n        },\n        {\n            \"nome\": \"Fulano da Silva\",\n            \"email\": \"tuiter2@qa.com.br\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"FZToedlIZ9MZcpX7\"\n        },\n        {\n            \"nome\": \"Usuário Atualizado 1757010272500\",\n            \"email\": \"usuario1757010272500@teste.com\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"GhE1YfTilpEUTDr4\"\n        },\n        {\n            \"nome\": \"Caso de teste 6\",\n            \"email\": \"Zaria36@yahoo.com\",\n            \"password\": \"12345678910\",\n            \"administrador\": \"true\",\n            \"_id\": \"HW1E5JlNcdwR4cbj\"\n        },\n        {\n            \"nome\": \"David Silva\",\n            \"email\": \"davidsilva@qa.com\",\n            \"password\": \"teste1\",\n            \"administrador\": \"true\",\n            \"_id\": \"Hy6mYzK3RlTjvJsI\"\n        },\n        {\n            \"nome\": \"Caso de teste 3\",\n            \"email\": \"Schneider@gmail.com\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"LmoLWJJ6PyaSBsEy\"\n        },\n        {\n            \"nome\": \"User1601\",\n            \"email\": \"user5232@qa.com\",\n            \"password\": \"Pass3392\",\n            \"administrador\": \"false\",\n            \"_id\": \"MOHbkgB49tyH4sC3\"\n        },\n        {\n            \"nome\": \"nome novo\",\n            \"email\": \"fluflu@qa.com.br\",\n            \"password\": \"tararaa\",\n            \"administrador\": \"true\",\n            \"_id\": \"NZkChMteY8LcysTU\"\n        },\n        {\n            \"nome\": \"Usuário Teste 1757004921146\",\n            \"email\": \"usuario1757004921146@teste.com\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"NvTcNheq6IrnrpFA\"\n        },\n        {\n            \"nome\": \"Sonja Vandervort\",\n            \"email\": \"Hunter.Morar95@yahoo.com\",\n            \"password\": \"teste\",\n            \"administrador\": \"false\",\n            \"_id\": \"RKvuyO72dJDSxiqK\"\n        },\n        {\n            \"nome\": \"Usuário Atualizado 1757004262655\",\n            \"email\": \"usuario1757004262655@teste.com\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"RrUNWcTi3WdmDVNG\"\n        },\n        {\n            \"nome\": \"QA User\",\n            \"email\": \"testeteste@teste.com\",\n            \"password\": \"12345\",\n            \"administrador\": \"false\",\n            \"_id\": \"SEeUq3rqqnpEy2U2\"\n        },\n        {\n            \"nome\": \"Lazaro333\",\n            \"email\": \"lazaro1teste@qa.com.br\",\n            \"password\": \"teste123\",\n            \"administrador\": \"true\",\n            \"_id\": \"SJcbmrolXPmwkD34\"\n        },\n        {\n            \"nome\": \"Usuário Atualizado 1757006868454\",\n            \"email\": \"usuario1757006868454@teste.com\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"Se3ATvOFGaEUqN4k\"\n        },\n        {\n            \"nome\": \"Test da Silva\",\n            \"email\": \"test@qa.com.br\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"UckzaLXzUGFTOsUS\"\n        },\n        {\n            \"nome\": \"Senha Curta\",\n            \"email\": \"senha.curta.305@qa.com.br\",\n            \"password\": \"15445138548648546548\",\n            \"administrador\": \"true\",\n            \"_id\": \"VfDCxwbKDdC2TIoP\"\n        },\n        {\n            \"nome\": \"Teste Final\",\n            \"email\": \"TT@qa.com.br\",\n            \"password\": \"teste123\",\n            \"administrador\": \"true\",\n            \"_id\": \"WJF1NZeSW5kGPR67\"\n        },\n        {\n            \"nome\": \"QA User\",\n            \"email\": \"qa_1756996353795@exemplo.com\",\n            \"password\": \"1234\",\n            \"administrador\": \"true\",\n            \"_id\": \"WKUL0SxLwXxtXHaa\"\n        },\n        {\n            \"nome\": \"Fulano da Silva\",\n            \"email\": \"fulano_997@qa.com.br\",\n            \"password\": \"teste123\",\n            \"administrador\": \"false\",\n            \"_id\": \"XALmKIunbzcc2wg4\"\n        },\n        {\n            \"nome\": \"Kaua vendedor\",\n            \"email\": \"kauavendedor@compass.com.br\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"Xws572s3BxZoqzjt\"\n        },\n        {\n            \"nome\": \"Gustavo Martins\",\n            \"email\": \"gustavo.m@exemplo.com\",\n            \"password\": \"EGO\",\n            \"administrador\": \"true\",\n            \"_id\": \"YspxJianwaKXpoTt\"\n        },\n        {\n            \"nome\": \"QA User\",\n            \"email\": \"qateste@gmail.com\",\n            \"password\": \"12345\",\n            \"administrador\": \"true\",\n            \"_id\": \"ZJtHbJHnR4JBgW0b\"\n        },\n        {\n            \"nome\": \"Davit Silva\",\n            \"email\": \"davitsilva@qa.com\",\n            \"password\": \"teste1\",\n            \"administrador\": \"true\",\n            \"_id\": \"ZvQvGlejo45SjwhZ\"\n        },\n        {\n            \"nome\": \"laura\",\n            \"email\": \"laural@qa.com\",\n            \"password\": \"1234\",\n            \"administrador\": \"true\",\n            \"_id\": \"ZwwuJvTPWJBzS1GK\"\n        },\n        {\n            \"nome\": \"User3164\",\n            \"email\": \"user4337@qa.com\",\n            \"password\": \"Pass5812\",\n            \"administrador\": \"false\",\n            \"_id\": \"aYEhqXiOmXidEmSe\"\n        },\n        {\n            \"nome\": \"Usuário Teste 1757006866764\",\n            \"email\": \"usuario1757006866764@teste.com\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"bDQDMDTdQrDSIgR8\"\n        },\n        {\n            \"nome\": \"Test da Silva\",\n            \"email\": \"teste@gmail.com.br\",\n            \"password\": \"tes\",\n            \"administrador\": \"true\",\n            \"_id\": \"cjQOcM9xvYEOpIFq\"\n        },\n        {\n            \"nome\": \"Usuário Atualizado 1757004819308\",\n            \"email\": \"usuario1757004819308@teste.com\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"cm4v7jIBgdHfOdcQ\"\n        },\n        {\n            \"nome\": \"Usuário Atualizado 1757009911901\",\n            \"email\": \"usuario1757009911901@teste.com\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"cyFsyjZdEEa9SjWd\"\n        },\n        {\n            \"nome\": \"Usuario Gmail\",\n            \"email\": \"teste2@gmail.com\",\n            \"password\": \"teste123\",\n            \"administrador\": \"true\",\n            \"_id\": \"en3FHELwz5DmipO7\"\n        },\n        {\n            \"nome\": \"Ciclano\",\n            \"email\": \"Jeffery97@gmail.com\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"ezPeg8w1XFPzWUpO\"\n        },\n        {\n            \"nome\": \"Fabrício Teles\",\n            \"email\": \"fabricio@outlooask.com\",\n            \"password\": \"123\",\n            \"administrador\": \"true\",\n            \"_id\": \"fLUKE10g2KVsqDqO\"\n        },\n        {\n            \"nome\": \"Test da Silva\",\n            \"email\": \"tester@qa.com.br\",\n            \"password\": \"senhagrande\",\n            \"administrador\": \"true\",\n            \"_id\": \"fV14ki33kQW6XU70\"\n        },\n        {\n            \"nome\": \"Test da Silva\",\n            \"email\": \"testes@qa.com.br\",\n            \"password\": \"tes\",\n            \"administrador\": \"true\",\n            \"_id\": \"fovJOEiSRzn6JA44\"\n        },\n        {\n            \"nome\": \"Teste da Silva\",\n            \"email\": \"teeste@qa.com.br\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"g1obecbAGOgn0kh9\"\n        },\n        {\n            \"nome\": \"Ms. Pedro Zulauf\",\n            \"email\": \"Vance_Murazik34@gmail.com\",\n            \"password\": \"n0yRhj7i3gw3i1T\",\n            \"administrador\": \"true\",\n            \"_id\": \"h2wGeV2rnaazBzBA\"\n        },\n        {\n            \"nome\": \"Test da Silva\",\n            \"email\": \"test@gmail.com.br\",\n            \"password\": \"tes\",\n            \"administrador\": \"true\",\n            \"_id\": \"h5HO6zoAO6JRlhV7\"\n        },\n        {\n            \"nome\": \"Fula da Silva\",\n            \"email\": \"teste@hotmail.com\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"hZSVnYf8miD1oVGR\"\n        },\n        {\n            \"nome\": \"Test\",\n            \"email\": \"test@user.com.br\",\n            \"password\": \"teste\",\n            \"administrador\": \"false\",\n            \"_id\": \"hlrgmtpxIbgOAYcy\"\n        },\n        {\n            \"nome\": \"Alfredo Howe\",\n            \"email\": \"Lesly_Kessler@hotmail.com\",\n            \"password\": \"qdGeG7USgjvmzlQ\",\n            \"administrador\": \"true\",\n            \"_id\": \"hqaM7r4moiosieyv\"\n        },\n        {\n            \"nome\": \"Usuário Atualizado 1757008931298\",\n            \"email\": \"usuario1757008931298@teste.com\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"iTtmtFJEogt2R8k8\"\n        },\n        {\n            \"nome\": \"Belinda Balistreri\",\n            \"email\": \"Camilla.Smith@gmail.com\",\n            \"password\": \" \",\n            \"administrador\": \"true\",\n            \"_id\": \"jJ2FYsoh6aC3UjZn\"\n        },\n        {\n            \"nome\": \"Teste da Silva\",\n            \"email\": \"teste@qa.com.br\",\n            \"password\": \"teste\",\n            \"administrador\": \"false\",\n            \"_id\": \"k4QBbjPwKyk2jnRC\"\n        },\n        {\n            \"nome\": \"Usuário Criado via PUT\",\n            \"email\": \"criado.via.put@example.com\",\n            \"password\": \"senha123\",\n            \"administrador\": \"true\",\n            \"_id\": \"k7YLaH9Deqpuqbd0\"\n        },\n        {\n            \"nome\": \"   \",\n            \"email\": \"Brendan_Abshire75@hotmail.com\",\n            \"password\": \"senha\",\n            \"administrador\": \"true\",\n            \"_id\": \"lKDfLpjdBzbVbFtk\"\n        },\n        {\n            \"nome\": \"   \",\n            \"email\": \"Owen85@hotmail.com\",\n            \"password\": \"senha\",\n            \"administrador\": \"true\",\n            \"_id\": \"lbrcv0t4hyzFQ0qf\"\n        },\n        {\n            \"nome\": \"Rosemary Wuckert\",\n            \"email\": \"Shawna_Waters@yahoo.com\",\n            \"password\": \"orsviCkGWpC_5Qv\",\n            \"administrador\": \"true\",\n            \"_id\": \"ltUIorvEj5vaJFIr\"\n        },\n        {\n            \"nome\": \"Caso de teste 3\",\n            \"email\": \"Kassulke@gmail.com\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"lz7q3T5gBcAapqAI\"\n        },\n        {\n            \"nome\": \"Usuário Atualizado 1757009924692\",\n            \"email\": \"usuario1757009924692@teste.com\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"neqG3WSzdRwUi4fG\"\n        },\n        {\n            \"nome\": \"Roman Kilback\",\n            \"email\": \"Everardo.Rutherford@gmail.com\",\n            \"password\": \"vQkQaZBr3j1rrRu\",\n            \"administrador\": \"true\",\n            \"_id\": \"npBAhhFbPImNcijc\"\n        },\n        {\n            \"nome\": \"zezinho\",\n            \"email\": \"zezinho2@compass.com\",\n            \"password\": \"zezaogamer89\",\n            \"administrador\": \"true\",\n            \"_id\": \"o13Q5wmiMQp1KyeW\"\n        },\n        {\n            \"nome\": \"Test da Silva\",\n            \"email\": \"user@qa.com.br\",\n            \"password\": \"123\",\n            \"administrador\": \"true\",\n            \"_id\": \"oV9uYcqDyTtElIS6\"\n        },\n        {\n            \"nome\": \"Fulano da Silva\",\n            \"email\": \"fulano@qa.com.br\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"onBl2tvZ1tKyWGdP\"\n        },\n        {\n            \"nome\": \"Fula da Silva\",\n            \"email\": \"teste@gmail.com\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"rFzQwarwvXBOo78F\"\n        },\n        {\n            \"nome\": \"Vendedor Teste\",\n            \"email\": \"jaACH@qa.com.br\",\n            \"password\": \"teste123\",\n            \"administrador\": \"true\",\n            \"_id\": \"tXP8lmcEkPjvhE0R\"\n        },\n        {\n            \"nome\": \"Lazaro1\",\n            \"email\": \"lazaroteste1@qa.com.br\",\n            \"password\": \"teste123\",\n            \"administrador\": \"true\",\n            \"_id\": \"tqccGwLZ6ef7MrbM\"\n        },\n        {\n            \"nome\": \"Usuário Atualizado 1757010147207\",\n            \"email\": \"usuario1757010147207@teste.com\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"ulkSTI6npWrrVAkG\"\n        },\n        {\n            \"nome\": \"Usuário Teste 1757008563204\",\n            \"email\": \"usuario1757008563204@teste.com\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"vSFiNDK6YIihKA7N\"\n        },\n        {\n            \"nome\": \"QA User\",\n            \"email\": \"qa_1757007294401@exemplo.com\",\n            \"password\": \"12345\",\n            \"administrador\": \"true\",\n            \"_id\": \"worVtVU83qlCuevM\"\n        },\n        {\n            \"nome\": \"Lazaro03\",\n            \"email\": \"lazaroteste03@qa.com.br\",\n            \"password\": \"teste123\",\n            \"administrador\": \"true\",\n            \"_id\": \"wq0zTzGcKidrtLdo\"\n        },\n        {\n            \"nome\": \"Usuário Atualizado 1757008564615\",\n            \"email\": \"usuario1757008564615@teste.com\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"xlS6loEaN7OfCfzw\"\n        },\n        {\n            \"nome\": \"Vendedor CHACHA\",\n            \"email\": \"loljaCHACHA@qa.com.br\",\n            \"password\": \"teste123\",\n            \"administrador\": \"true\",\n            \"_id\": \"xwyGOXsNCYR1kDAV\"\n        },\n        {\n            \"nome\": \"zezinho\",\n            \"email\": \"zezinho3@compass.com\",\n            \"password\": \"zezaogamer89\",\n            \"administrador\": \"true\",\n            \"_id\": \"y5icXvRAVgv7P8lP\"\n        },\n        {\n            \"nome\": \"Teste CHACHA\",\n            \"email\": \"chachateste@qa.com.br\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"yjXEgqr0EswxMm1w\"\n        },\n        {\n            \"nome\": \"Davi Silva\",\n            \"email\": \"davisilva@gmail.com\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"z06CL1LlAYXHP05Y\"\n        },\n        {\n            \"nome\": \"Usuário Atualizado 1757004921320\",\n            \"email\": \"usuario1757004921320@teste.com\",\n            \"password\": \"teste\",\n            \"administrador\": \"true\",\n            \"_id\": \"zB1RDOwtUQ4Fucz5\"\n        }\n    ]\n}"
+								}
+							]
+						}
+					],
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"type": "text/javascript",
+								"packages": {},
+								"exec": [
+									"console.log(pm.info.requestName)"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Cadastrar usuário",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nome\": \"Lazaro03333\",\n  \"email\": \"lazaroteste0333@gmail.com.br\",\n  \"password\": \"teste123456\",\n  \"administrador\": \"true\"\n}",
+							"options": {
+								"raw": {
+									"headerFamily": "json",
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL_BASE}}/usuarios",
+							"host": [
+								"{{URL_BASE}}"
+							],
+							"path": [
+								"usuarios"
+							]
+						},
+						"description": "Não é permitido cadastrar usuário com email já utilizado"
+					},
+					"response": [
+						{
+							"name": "Cadastro realizado com sucesso",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"nome\": \"Lazaro\",\n  \"email\": \"lazaroteste@qa.com.br\",\n  \"password\": \"teste123\",\n  \"administrador\": \"true\"\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL_BASE}}/usuarios",
+									"host": [
+										"{{URL_BASE}}"
+									],
+									"path": [
+										"usuarios"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "Text",
+							"header": [
+								{
+									"key": "access-control-allow-origin",
+									"value": "*"
+								},
+								{
+									"key": "x-dns-prefetch-control",
+									"value": "off"
+								},
+								{
+									"key": "x-frame-options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "strict-transport-security",
+									"value": "max-age=15552000; includeSubDomains"
+								},
+								{
+									"key": "x-download-options",
+									"value": "noopen"
+								},
+								{
+									"key": "x-content-type-options",
+									"value": "nosniff"
+								},
+								{
+									"key": "x-xss-protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "content-type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "x-cloud-trace-context",
+									"value": "b9b6b3d53782d469fbabfb34df56f0af;o=1"
+								},
+								{
+									"key": "date",
+									"value": "Tue, 02 Sep 2025 17:39:52 GMT"
+								},
+								{
+									"key": "server",
+									"value": "Google Frontend"
+								},
+								{
+									"key": "Content-Length",
+									"value": "82"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Cadastro realizado com sucesso\",\n    \"_id\": \"2x7clL87OSt6Dhwk\"\n}"
+						},
+						{
+							"name": "Este email já está sendo usado",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"nome\": \"Lazaro03\",\n  \"email\": \"lazaroteste03@qa.com.br\",\n  \"password\": \"teste123\",\n  \"administrador\": \"true\"\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL_BASE}}/usuarios",
+									"host": [
+										"{{URL_BASE}}"
+									],
+									"path": [
+										"usuarios"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "access-control-allow-origin",
+									"value": "*"
+								},
+								{
+									"key": "x-dns-prefetch-control",
+									"value": "off"
+								},
+								{
+									"key": "x-frame-options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "strict-transport-security",
+									"value": "max-age=15552000; includeSubDomains"
+								},
+								{
+									"key": "x-download-options",
+									"value": "noopen"
+								},
+								{
+									"key": "x-content-type-options",
+									"value": "nosniff"
+								},
+								{
+									"key": "x-xss-protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "content-type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "x-cloud-trace-context",
+									"value": "a91b50af2d8bdb684053e24ddb7a1199;o=1"
+								},
+								{
+									"key": "date",
+									"value": "Thu, 04 Sep 2025 19:35:02 GMT"
+								},
+								{
+									"key": "server",
+									"value": "Google Frontend"
+								},
+								{
+									"key": "Content-Length",
+									"value": "53"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Este email já está sendo usado\"\n}"
+						},
+						{
+							"name": "senha maior que 10 carecteres",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"nome\": \"Lazaro0333\",\n  \"email\": \"lazaroteste0333@qa.com.br\",\n  \"password\": \"teste123456\",\n  \"administrador\": \"true\"\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL_BASE}}/usuarios",
+									"host": [
+										"{{URL_BASE}}"
+									],
+									"path": [
+										"usuarios"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "access-control-allow-origin",
+									"value": "*"
+								},
+								{
+									"key": "x-dns-prefetch-control",
+									"value": "off"
+								},
+								{
+									"key": "x-frame-options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "strict-transport-security",
+									"value": "max-age=15552000; includeSubDomains"
+								},
+								{
+									"key": "x-download-options",
+									"value": "noopen"
+								},
+								{
+									"key": "x-content-type-options",
+									"value": "nosniff"
+								},
+								{
+									"key": "x-xss-protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "content-type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "x-cloud-trace-context",
+									"value": "8fdf110b7bf313d27932d5c9714c5de5;o=1"
+								},
+								{
+									"key": "date",
+									"value": "Thu, 04 Sep 2025 21:11:21 GMT"
+								},
+								{
+									"key": "server",
+									"value": "Google Frontend"
+								},
+								{
+									"key": "Content-Length",
+									"value": "82"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Cadastro realizado com sucesso\",\n    \"_id\": \"gkNt9IxUvbQzpgOl\"\n}"
+						},
+						{
+							"name": "login com gmail",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"nome\": \"Lazaro03333\",\n  \"email\": \"lazaroteste0333@gmail.com.br\",\n  \"password\": \"teste123456\",\n  \"administrador\": \"true\"\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL_BASE}}/usuarios",
+									"host": [
+										"{{URL_BASE}}"
+									],
+									"path": [
+										"usuarios"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "access-control-allow-origin",
+									"value": "*"
+								},
+								{
+									"key": "x-dns-prefetch-control",
+									"value": "off"
+								},
+								{
+									"key": "x-frame-options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "strict-transport-security",
+									"value": "max-age=15552000; includeSubDomains"
+								},
+								{
+									"key": "x-download-options",
+									"value": "noopen"
+								},
+								{
+									"key": "x-content-type-options",
+									"value": "nosniff"
+								},
+								{
+									"key": "x-xss-protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "content-type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "x-cloud-trace-context",
+									"value": "26eefdf5f8bcba8b2d70af60ef4b4c31;o=1"
+								},
+								{
+									"key": "date",
+									"value": "Thu, 04 Sep 2025 21:16:01 GMT"
+								},
+								{
+									"key": "server",
+									"value": "Google Frontend"
+								},
+								{
+									"key": "Content-Length",
+									"value": "82"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Cadastro realizado com sucesso\",\n    \"_id\": \"I53ixU5ZQvDUBwiG\"\n}"
+						}
+					]
+				}
+			],
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							"console.log(pm.info.requestName)"
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "produtos",
+			"item": [
+				{
+					"name": "{_id}",
+					"item": [
+						{
+							"name": "Buscar produto por ID",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 200\", function () {",
+											"    pm.expect(pm.response.code).to.equal(200);",
+											"});",
+											"",
+											"",
+											"pm.test(\"Response has the required fields\", function () {",
+											"    const responseData = pm.response.json();",
+											"    ",
+											"    pm.expect(responseData).to.be.an('object');",
+											"    pm.expect(responseData).to.have.all.keys('nome', 'preco', 'descricao', 'quantidade', '_id');",
+											"});",
+											"",
+											"",
+											"pm.test(\"Preco is a non-negative number\", function () {",
+											"    const responseData = pm.response.json();",
+											"    ",
+											"    pm.expect(responseData).to.be.an('object');",
+											"    pm.expect(responseData.preco).to.be.a('number').and.to.be.at.least(0, \"Preco should be a non-negative number\");",
+											"});",
+											"",
+											"",
+											"pm.test(\"Nome is a non-empty string\", function () {",
+											"    const responseData = pm.response.json();",
+											"    ",
+											"    pm.expect(responseData).to.be.an('object');",
+											"    pm.expect(responseData.nome).to.be.a('string').and.to.have.lengthOf.at.least(1, \"Nome should not be empty\");",
+											"});",
+											"",
+											"",
+											"pm.test(\"Response time is less than 200ms\", function () {",
+											"    pm.expect(pm.response.responseTime).to.be.below(200);",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{URL_BASE}}/produtos/BeeJh5lz3k6kSIzA",
+									"host": [
+										"{{URL_BASE}}"
+									],
+									"path": [
+										"produtos",
+										"BeeJh5lz3k6kSIzA"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Produto não encontrado",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{URL_BASE}}/produtos/jogfODIlXsqxNFS2",
+											"host": [
+												"{{URL_BASE}}"
+											],
+											"path": [
+												"produtos",
+												"jogfODIlXsqxNFS2"
+											]
+										}
+									},
+									"status": "Bad Request",
+									"code": 400,
+									"_postman_previewlanguage": "Text",
+									"header": [
+										{
+											"key": "access-control-allow-origin",
+											"value": "*"
+										},
+										{
+											"key": "x-dns-prefetch-control",
+											"value": "off"
+										},
+										{
+											"key": "x-frame-options",
+											"value": "SAMEORIGIN"
+										},
+										{
+											"key": "strict-transport-security",
+											"value": "max-age=15552000; includeSubDomains"
+										},
+										{
+											"key": "x-download-options",
+											"value": "noopen"
+										},
+										{
+											"key": "x-content-type-options",
+											"value": "nosniff"
+										},
+										{
+											"key": "x-xss-protection",
+											"value": "1; mode=block"
+										},
+										{
+											"key": "content-type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "x-cloud-trace-context",
+											"value": "5e01a4fb88ef92f28669a71b86a128bb;o=1"
+										},
+										{
+											"key": "date",
+											"value": "Tue, 02 Sep 2025 19:48:28 GMT"
+										},
+										{
+											"key": "server",
+											"value": "Google Frontend"
+										},
+										{
+											"key": "Content-Length",
+											"value": "44"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"message\": \"Produto não encontrado\"\n}"
+								},
+								{
+									"name": "Produto encontrado",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{URL_BASE}}/produtos/BeeJh5lz3k6kSIzA",
+											"host": [
+												"{{URL_BASE}}"
+											],
+											"path": [
+												"produtos",
+												"BeeJh5lz3k6kSIzA"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "Text",
+									"header": [
+										{
+											"key": "access-control-allow-origin",
+											"value": "*"
+										},
+										{
+											"key": "x-dns-prefetch-control",
+											"value": "off"
+										},
+										{
+											"key": "x-frame-options",
+											"value": "SAMEORIGIN"
+										},
+										{
+											"key": "strict-transport-security",
+											"value": "max-age=15552000; includeSubDomains"
+										},
+										{
+											"key": "x-download-options",
+											"value": "noopen"
+										},
+										{
+											"key": "x-content-type-options",
+											"value": "nosniff"
+										},
+										{
+											"key": "x-xss-protection",
+											"value": "1; mode=block"
+										},
+										{
+											"key": "content-type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "x-cloud-trace-context",
+											"value": "492266ec09e85e39db1d75ec66ea053e;o=1"
+										},
+										{
+											"key": "date",
+											"value": "Tue, 02 Sep 2025 19:50:47 GMT"
+										},
+										{
+											"key": "server",
+											"value": "Google Frontend"
+										},
+										{
+											"key": "Content-Length",
+											"value": "136"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"nome\": \"Logitech MX Vertical\",\n    \"preco\": 470,\n    \"descricao\": \"Mouse\",\n    \"quantidade\": 382,\n    \"_id\": \"BeeJh5lz3k6kSIzA\"\n}"
+								}
+							]
+						},
+						{
+							"name": "Excluir produto",
+							"request": {
+								"auth": {
+									"type": "apikey",
+									"apikey": [
+										{
+											"key": "key",
+											"value": "Authorization",
+											"type": "string"
+										},
+										{
+											"key": "value",
+											"value": "{{apiKey}}",
+											"type": "string"
+										},
+										{
+											"key": "in",
+											"value": "header",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{URL_BASE}}/produtos/CwwmhINyP1CLLTjG",
+									"host": [
+										"{{URL_BASE}}"
+									],
+									"path": [
+										"produtos",
+										"CwwmhINyP1CLLTjG"
+									]
+								},
+								"description": "Não é permitido excluir produto que faz parte de carrinho."
+							},
+							"response": [
+								{
+									"name": "Token de acesso ausente, inválido, expirado ou usuário do token não existe mais\" }",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{URL_BASE}}/produtos/BeeJh5lz3k6kSIzA",
+											"host": [
+												"{{URL_BASE}}"
+											],
+											"path": [
+												"produtos",
+												"BeeJh5lz3k6kSIzA"
+											]
+										}
+									},
+									"status": "Unauthorized",
+									"code": 401,
+									"_postman_previewlanguage": "Text",
+									"header": [
+										{
+											"key": "access-control-allow-origin",
+											"value": "*"
+										},
+										{
+											"key": "x-dns-prefetch-control",
+											"value": "off"
+										},
+										{
+											"key": "x-frame-options",
+											"value": "SAMEORIGIN"
+										},
+										{
+											"key": "strict-transport-security",
+											"value": "max-age=15552000; includeSubDomains"
+										},
+										{
+											"key": "x-download-options",
+											"value": "noopen"
+										},
+										{
+											"key": "x-content-type-options",
+											"value": "nosniff"
+										},
+										{
+											"key": "x-xss-protection",
+											"value": "1; mode=block"
+										},
+										{
+											"key": "content-type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "x-cloud-trace-context",
+											"value": "1ab63cdaf2fca51423aacb7f77154faa"
+										},
+										{
+											"key": "date",
+											"value": "Tue, 02 Sep 2025 19:51:42 GMT"
+										},
+										{
+											"key": "server",
+											"value": "Google Frontend"
+										},
+										{
+											"key": "Content-Length",
+											"value": "103"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"message\": \"Token de acesso ausente, inválido, expirado ou usuário do token não existe mais\"\n}"
+								},
+								{
+									"name": "produto que faz parte de carrinho",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{URL_BASE}}/produtos/BeeJh5lz3k6kSIzA",
+											"host": [
+												"{{URL_BASE}}"
+											],
+											"path": [
+												"produtos",
+												"BeeJh5lz3k6kSIzA"
+											]
+										}
+									},
+									"status": "Bad Request",
+									"code": 400,
+									"_postman_previewlanguage": "Text",
+									"header": [
+										{
+											"key": "access-control-allow-origin",
+											"value": "*"
+										},
+										{
+											"key": "x-dns-prefetch-control",
+											"value": "off"
+										},
+										{
+											"key": "x-frame-options",
+											"value": "SAMEORIGIN"
+										},
+										{
+											"key": "strict-transport-security",
+											"value": "max-age=15552000; includeSubDomains"
+										},
+										{
+											"key": "x-download-options",
+											"value": "noopen"
+										},
+										{
+											"key": "x-content-type-options",
+											"value": "nosniff"
+										},
+										{
+											"key": "x-xss-protection",
+											"value": "1; mode=block"
+										},
+										{
+											"key": "content-type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "x-cloud-trace-context",
+											"value": "a9e5f8b88c565027c6c6a7a294c7519c"
+										},
+										{
+											"key": "date",
+											"value": "Wed, 03 Sep 2025 18:49:24 GMT"
+										},
+										{
+											"key": "server",
+											"value": "Google Frontend"
+										},
+										{
+											"key": "Content-Length",
+											"value": "135"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"message\": \"Não é permitido excluir produto que faz parte de carrinho\",\n    \"idCarrinhos\": [\n        \"qbMqntef4iTOwWfg\"\n    ]\n}"
+								},
+								{
+									"name": "excluído com sucesso",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{URL_BASE}}/produtos/CwwmhINyP1CLLTjG",
+											"host": [
+												"{{URL_BASE}}"
+											],
+											"path": [
+												"produtos",
+												"CwwmhINyP1CLLTjG"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "Text",
+									"header": [
+										{
+											"key": "access-control-allow-origin",
+											"value": "*"
+										},
+										{
+											"key": "x-dns-prefetch-control",
+											"value": "off"
+										},
+										{
+											"key": "x-frame-options",
+											"value": "SAMEORIGIN"
+										},
+										{
+											"key": "strict-transport-security",
+											"value": "max-age=15552000; includeSubDomains"
+										},
+										{
+											"key": "x-download-options",
+											"value": "noopen"
+										},
+										{
+											"key": "x-content-type-options",
+											"value": "nosniff"
+										},
+										{
+											"key": "x-xss-protection",
+											"value": "1; mode=block"
+										},
+										{
+											"key": "content-type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "x-cloud-trace-context",
+											"value": "1275ed90a5c4b87c47b41df6c2510082"
+										},
+										{
+											"key": "date",
+											"value": "Wed, 03 Sep 2025 18:50:58 GMT"
+										},
+										{
+											"key": "server",
+											"value": "Google Frontend"
+										},
+										{
+											"key": "Content-Length",
+											"value": "51"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"message\": \"Registro excluído com sucesso\"\n}"
+								},
+								{
+									"name": "Rota exclusiva para administradores",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{URL_BASE}}/produtos/CwwmhINyP1CLLTjG",
+											"host": [
+												"{{URL_BASE}}"
+											],
+											"path": [
+												"produtos",
+												"CwwmhINyP1CLLTjG"
+											]
+										}
+									},
+									"status": "Forbidden",
+									"code": 403,
+									"_postman_previewlanguage": "Text",
+									"header": [
+										{
+											"key": "access-control-allow-origin",
+											"value": "*"
+										},
+										{
+											"key": "x-dns-prefetch-control",
+											"value": "off"
+										},
+										{
+											"key": "x-frame-options",
+											"value": "SAMEORIGIN"
+										},
+										{
+											"key": "strict-transport-security",
+											"value": "max-age=15552000; includeSubDomains"
+										},
+										{
+											"key": "x-download-options",
+											"value": "noopen"
+										},
+										{
+											"key": "x-content-type-options",
+											"value": "nosniff"
+										},
+										{
+											"key": "x-xss-protection",
+											"value": "1; mode=block"
+										},
+										{
+											"key": "content-type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "x-cloud-trace-context",
+											"value": "55177fd3ca49afb5faf433be88cd8ced;o=1"
+										},
+										{
+											"key": "date",
+											"value": "Wed, 03 Sep 2025 18:52:16 GMT"
+										},
+										{
+											"key": "server",
+											"value": "Google Frontend"
+										},
+										{
+											"key": "Content-Length",
+											"value": "56"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"message\": \"Rota exclusiva para administradores\"\n}"
+								}
+							]
+						},
+						{
+							"name": "Editar produto",
+							"request": {
+								"auth": {
+									"type": "apikey",
+									"apikey": [
+										{
+											"key": "key",
+											"value": "Authorization",
+											"type": "string"
+										},
+										{
+											"key": "value",
+											"value": "{{apiKey}}",
+											"type": "string"
+										},
+										{
+											"key": "in",
+											"value": "header",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"nome\":  \"Xiomi\",\r\n  \"preco\": 400,\r\n  \"descricao\": \"Celular\",\r\n  \"quantidade\": 384\r\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL_BASE}}/produtos/BeeJh5lz3k6kSIzA",
+									"host": [
+										"{{URL_BASE}}"
+									],
+									"path": [
+										"produtos",
+										"BeeJh5lz3k6kSIzA"
+									]
+								},
+								"description": "Não é permitido cadastrar produto com nome já utilizado.\nCaso não seja encontrado usuário com o ID informado é realizado novo cadastro ao invés de alteração.\n"
+							},
+							"response": [
+								{
+									"name": "Token de acesso ausente, inválido, expirado ou usuário do token não existe mais\" }",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"nome\": \"Logitech Mz Vertical\",\n  \"preco\": 470,\n  \"descricao\": \"Mouse\",\n  \"quantidade\": 381\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL_BASE}}/produtos/BeeJh5lz3k6kSIzA",
+											"host": [
+												"{{URL_BASE}}"
+											],
+											"path": [
+												"produtos",
+												"BeeJh5lz3k6kSIzA"
+											]
+										}
+									},
+									"status": "Unauthorized",
+									"code": 401,
+									"_postman_previewlanguage": "Text",
+									"header": [
+										{
+											"key": "access-control-allow-origin",
+											"value": "*"
+										},
+										{
+											"key": "x-dns-prefetch-control",
+											"value": "off"
+										},
+										{
+											"key": "x-frame-options",
+											"value": "SAMEORIGIN"
+										},
+										{
+											"key": "strict-transport-security",
+											"value": "max-age=15552000; includeSubDomains"
+										},
+										{
+											"key": "x-download-options",
+											"value": "noopen"
+										},
+										{
+											"key": "x-content-type-options",
+											"value": "nosniff"
+										},
+										{
+											"key": "x-xss-protection",
+											"value": "1; mode=block"
+										},
+										{
+											"key": "content-type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "x-cloud-trace-context",
+											"value": "7003b1eab84a538aefaf905b539acdb1;o=1"
+										},
+										{
+											"key": "date",
+											"value": "Tue, 02 Sep 2025 19:53:16 GMT"
+										},
+										{
+											"key": "server",
+											"value": "Google Frontend"
+										},
+										{
+											"key": "Content-Length",
+											"value": "103"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"message\": \"Token de acesso ausente, inválido, expirado ou usuário do token não existe mais\"\n}"
+								},
+								{
+									"name": "Rota exclusiva para administradores",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"nome\": \"Logitech Mz Vertical\",\n  \"preco\": 470,\n  \"descricao\": \"Mouse\",\n  \"quantidade\": 381\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL_BASE}}/produtos/BeeJh5lz3k6kSIzA",
+											"host": [
+												"{{URL_BASE}}"
+											],
+											"path": [
+												"produtos",
+												"BeeJh5lz3k6kSIzA"
+											]
+										}
+									},
+									"status": "Forbidden",
+									"code": 403,
+									"_postman_previewlanguage": "Text",
+									"header": [
+										{
+											"key": "access-control-allow-origin",
+											"value": "*"
+										},
+										{
+											"key": "x-dns-prefetch-control",
+											"value": "off"
+										},
+										{
+											"key": "x-frame-options",
+											"value": "SAMEORIGIN"
+										},
+										{
+											"key": "strict-transport-security",
+											"value": "max-age=15552000; includeSubDomains"
+										},
+										{
+											"key": "x-download-options",
+											"value": "noopen"
+										},
+										{
+											"key": "x-content-type-options",
+											"value": "nosniff"
+										},
+										{
+											"key": "x-xss-protection",
+											"value": "1; mode=block"
+										},
+										{
+											"key": "content-type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "x-cloud-trace-context",
+											"value": "ac5ac1e415a46ce8573ce48f8578dddc"
+										},
+										{
+											"key": "date",
+											"value": "Wed, 03 Sep 2025 18:53:08 GMT"
+										},
+										{
+											"key": "server",
+											"value": "Google Frontend"
+										},
+										{
+											"key": "Content-Length",
+											"value": "56"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"message\": \"Rota exclusiva para administradores\"\n}"
+								},
+								{
+									"name": "Registro alterado com sucesso",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"nome\": \"Chapeu\",\n  \"preco\": 70,\n  \"descricao\": \"Chapeu\",\n  \"quantidade\": 81\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL_BASE}}/produtos/BeeJh5lz3k6kSIzA",
+											"host": [
+												"{{URL_BASE}}"
+											],
+											"path": [
+												"produtos",
+												"BeeJh5lz3k6kSIzA"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "Text",
+									"header": [
+										{
+											"key": "access-control-allow-origin",
+											"value": "*"
+										},
+										{
+											"key": "x-dns-prefetch-control",
+											"value": "off"
+										},
+										{
+											"key": "x-frame-options",
+											"value": "SAMEORIGIN"
+										},
+										{
+											"key": "strict-transport-security",
+											"value": "max-age=15552000; includeSubDomains"
+										},
+										{
+											"key": "x-download-options",
+											"value": "noopen"
+										},
+										{
+											"key": "x-content-type-options",
+											"value": "nosniff"
+										},
+										{
+											"key": "x-xss-protection",
+											"value": "1; mode=block"
+										},
+										{
+											"key": "content-type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "x-cloud-trace-context",
+											"value": "5f76aef6b8c046eebd59d4929311adf8"
+										},
+										{
+											"key": "date",
+											"value": "Wed, 03 Sep 2025 18:54:19 GMT"
+										},
+										{
+											"key": "server",
+											"value": "Google Frontend"
+										},
+										{
+											"key": "Content-Length",
+											"value": "50"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"message\": \"Registro alterado com sucesso\"\n}"
+								},
+								{
+									"name": "Já existe produto com esse nome",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"nome\": \"Samsung 60 polegadas\",\r\n  \"preco\": 40,\r\n  \"descricao\": \"TV\",\r\n  \"quantidade\": 38\r\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL_BASE}}/produtos/BeeJh5lz3k6kSIzA",
+											"host": [
+												"{{URL_BASE}}"
+											],
+											"path": [
+												"produtos",
+												"BeeJh5lz3k6kSIzA"
+											]
+										}
+									},
+									"status": "Bad Request",
+									"code": 400,
+									"_postman_previewlanguage": "Text",
+									"header": [
+										{
+											"key": "access-control-allow-origin",
+											"value": "*"
+										},
+										{
+											"key": "x-dns-prefetch-control",
+											"value": "off"
+										},
+										{
+											"key": "x-frame-options",
+											"value": "SAMEORIGIN"
+										},
+										{
+											"key": "strict-transport-security",
+											"value": "max-age=15552000; includeSubDomains"
+										},
+										{
+											"key": "x-download-options",
+											"value": "noopen"
+										},
+										{
+											"key": "x-content-type-options",
+											"value": "nosniff"
+										},
+										{
+											"key": "x-xss-protection",
+											"value": "1; mode=block"
+										},
+										{
+											"key": "content-type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "x-cloud-trace-context",
+											"value": "2dfa90cc212a47f5d1d5b173b1d8fe1b;o=1"
+										},
+										{
+											"key": "date",
+											"value": "Thu, 04 Sep 2025 18:54:55 GMT"
+										},
+										{
+											"key": "server",
+											"value": "Google Frontend"
+										},
+										{
+											"key": "Content-Length",
+											"value": "53"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"message\": \"Já existe produto com esse nome\"\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Listar produtos cadastrados",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {",
+									"    pm.expect(pm.response.code).to.equal(200);",
+									"});",
+									"",
+									"",
+									"pm.test(\"Response has the required fields: quantidade and produtos\", function () {",
+									"    const responseData = pm.response.json();",
+									"    ",
+									"    pm.expect(responseData).to.be.an('object');",
+									"    pm.expect(responseData).to.have.all.keys('quantidade', 'produtos');",
+									"});",
+									"",
+									"",
+									"pm.test(\"Products array is not empty when quantidade is greater than 0\", function () {",
+									"    const responseData = pm.response.json();",
+									"    ",
+									"    pm.expect(responseData).to.be.an('object');",
+									"    pm.expect(responseData.quantidade).to.be.above(0);",
+									"    ",
+									"    if (responseData.quantidade > 0) {",
+									"        pm.expect(responseData.produtos).to.be.an('array').that.is.not.empty;",
+									"    } else {",
+									"        pm.expect(responseData.produtos).to.be.an('array');",
+									"    }",
+									"});",
+									"",
+									"",
+									"pm.test(\"Each product has a valid _id\", function () {",
+									"    const responseData = pm.response.json();",
+									"    ",
+									"    pm.expect(responseData).to.be.an('object');",
+									"    pm.expect(responseData.produtos).to.be.an('array');",
+									"",
+									"    responseData.produtos.forEach(function(product) {",
+									"        pm.expect(product).to.have.property('_id').that.is.a('string').and.is.not.empty;",
+									"    });",
+									"});",
+									"",
+									"",
+									"pm.test(\"Price is a non-negative number\", function () {",
+									"    const responseData = pm.response.json();",
+									"    ",
+									"    pm.expect(responseData).to.be.an('object');",
+									"    responseData.produtos.forEach(function(product) {",
+									"        pm.expect(product.preco).to.be.a('number').and.to.be.at.least(0, \"Price should be a non-negative number\");",
+									"    });",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{URL_BASE}}/produtos",
+							"host": [
+								"{{URL_BASE}}"
+							],
+							"path": [
+								"produtos"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Lista de produtos",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{URL_BASE}}/produtos",
+									"host": [
+										"{{URL_BASE}}"
+									],
+									"path": [
+										"produtos"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"quantidade\": 2,\n  \"produtos\": [\n    {\n      \"nome\": \"Logitech MX Vertical\",\n      \"preco\": 470,\n      \"descricao\": \"Mouse\",\n      \"quantidade\": 381,\n      \"_id\": \"BeeJh5lz3k6kSIzA\"\n    },\n    {\n      \"nome\": \"Samsung 60 polegadas\",\n      \"preco\": 5240,\n      \"descricao\": \"TV\",\n      \"quantidade\": 49977,\n      \"_id\": \"K6leHdftCeOJj8BJ\"\n    }\n  ]\n}"
+						}
+					]
+				},
+				{
+					"name": "Cadastrar produto",
+					"request": {
+						"auth": {
+							"type": "apikey",
+							"apikey": [
+								{
+									"key": "key",
+									"value": "Authorization",
+									"type": "string"
+								},
+								{
+									"key": "value",
+									"value": "{{apiKey}}",
+									"type": "string"
+								},
+								{
+									"key": "in",
+									"value": "header",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nome\": \"Bola\",\n  \"preco\": 10,\n  \"descricao\": \"Bola\",\n  \"quantidade\": 1121\n}",
+							"options": {
+								"raw": {
+									"headerFamily": "json",
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL_BASE}}/produtos",
+							"host": [
+								"{{URL_BASE}}"
+							],
+							"path": [
+								"produtos"
+							]
+						},
+						"description": "Não é permitido cadastrar produto com nome já utilizado"
+					},
+					"response": [
+						{
+							"name": "Token de acesso ausente, inválido, expirado ou usuário do token não existe mais\" }",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"nome\": \"Melancia2\",\n  \"preco\": 10,\n  \"descricao\": \"Fruta\",\n  \"quantidade\": 100\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL_BASE}}/produtos",
+									"host": [
+										"{{URL_BASE}}"
+									],
+									"path": [
+										"produtos"
+									]
+								}
+							},
+							"status": "Unauthorized",
+							"code": 401,
+							"_postman_previewlanguage": "Text",
+							"header": [
+								{
+									"key": "access-control-allow-origin",
+									"value": "*"
+								},
+								{
+									"key": "x-dns-prefetch-control",
+									"value": "off"
+								},
+								{
+									"key": "x-frame-options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "strict-transport-security",
+									"value": "max-age=15552000; includeSubDomains"
+								},
+								{
+									"key": "x-download-options",
+									"value": "noopen"
+								},
+								{
+									"key": "x-content-type-options",
+									"value": "nosniff"
+								},
+								{
+									"key": "x-xss-protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "content-type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "x-cloud-trace-context",
+									"value": "961e725f135eb6a24d3d1ee8da43f047;o=1"
+								},
+								{
+									"key": "date",
+									"value": "Tue, 02 Sep 2025 19:55:20 GMT"
+								},
+								{
+									"key": "server",
+									"value": "Google Frontend"
+								},
+								{
+									"key": "Content-Length",
+									"value": "103"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Token de acesso ausente, inválido, expirado ou usuário do token não existe mais\"\n}"
+						},
+						{
+							"name": "Cadastrar com sucesso",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"nome\": \"peixe\",\n  \"preco\": 111,\n  \"descricao\": \"peixe\",\n  \"quantidade\": 111\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL_BASE}}/produtos",
+									"host": [
+										"{{URL_BASE}}"
+									],
+									"path": [
+										"produtos"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "Text",
+							"header": [
+								{
+									"key": "access-control-allow-origin",
+									"value": "*"
+								},
+								{
+									"key": "x-dns-prefetch-control",
+									"value": "off"
+								},
+								{
+									"key": "x-frame-options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "strict-transport-security",
+									"value": "max-age=15552000; includeSubDomains"
+								},
+								{
+									"key": "x-download-options",
+									"value": "noopen"
+								},
+								{
+									"key": "x-content-type-options",
+									"value": "nosniff"
+								},
+								{
+									"key": "x-xss-protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "content-type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "x-cloud-trace-context",
+									"value": "c0d49e0507b815ad3f63ff49a146dab0"
+								},
+								{
+									"key": "date",
+									"value": "Wed, 03 Sep 2025 18:22:46 GMT"
+								},
+								{
+									"key": "server",
+									"value": "Google Frontend"
+								},
+								{
+									"key": "Content-Length",
+									"value": "82"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Cadastro realizado com sucesso\",\n    \"_id\": \"CwwmhINyP1CLLTjG\"\n}"
+						},
+						{
+							"name": "Já existe produto com esse nome",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"nome\": \"peixe\",\n  \"preco\": 111,\n  \"descricao\": \"peixe\",\n  \"quantidade\": 111\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL_BASE}}/produtos",
+									"host": [
+										"{{URL_BASE}}"
+									],
+									"path": [
+										"produtos"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "Text",
+							"header": [
+								{
+									"key": "access-control-allow-origin",
+									"value": "*"
+								},
+								{
+									"key": "x-dns-prefetch-control",
+									"value": "off"
+								},
+								{
+									"key": "x-frame-options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "strict-transport-security",
+									"value": "max-age=15552000; includeSubDomains"
+								},
+								{
+									"key": "x-download-options",
+									"value": "noopen"
+								},
+								{
+									"key": "x-content-type-options",
+									"value": "nosniff"
+								},
+								{
+									"key": "x-xss-protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "content-type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "x-cloud-trace-context",
+									"value": "a50509a7faf73cd820519bdb2cc8e90c;o=1"
+								},
+								{
+									"key": "date",
+									"value": "Wed, 03 Sep 2025 18:29:37 GMT"
+								},
+								{
+									"key": "server",
+									"value": "Google Frontend"
+								},
+								{
+									"key": "Content-Length",
+									"value": "53"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Já existe produto com esse nome\"\n}"
+						},
+						{
+							"name": "Rota exclusiva para administradores",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"nome\": \"Bola\",\n  \"preco\": 10,\n  \"descricao\": \"Bola\",\n  \"quantidade\": 1121\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL_BASE}}/produtos",
+									"host": [
+										"{{URL_BASE}}"
+									],
+									"path": [
+										"produtos"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "Text",
+							"header": [
+								{
+									"key": "access-control-allow-origin",
+									"value": "*"
+								},
+								{
+									"key": "x-dns-prefetch-control",
+									"value": "off"
+								},
+								{
+									"key": "x-frame-options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "strict-transport-security",
+									"value": "max-age=15552000; includeSubDomains"
+								},
+								{
+									"key": "x-download-options",
+									"value": "noopen"
+								},
+								{
+									"key": "x-content-type-options",
+									"value": "nosniff"
+								},
+								{
+									"key": "x-xss-protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "content-type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "x-cloud-trace-context",
+									"value": "6c379c9e5f776f4b2e402657f2e9080c;o=1"
+								},
+								{
+									"key": "date",
+									"value": "Wed, 03 Sep 2025 18:34:17 GMT"
+								},
+								{
+									"key": "server",
+									"value": "Google Frontend"
+								},
+								{
+									"key": "Content-Length",
+									"value": "56"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Rota exclusiva para administradores\"\n}"
+						}
+					]
+				}
+			],
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							"console.log(pm.info.requestName)"
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "carrinhos",
+			"item": [
+				{
+					"name": "{_id}",
+					"item": [
+						{
+							"name": "Buscar carrinho por ID",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{URL_BASE}}/carrinhos/qbMqntef4iTOwWfs",
+									"host": [
+										"{{URL_BASE}}"
+									],
+									"path": [
+										"carrinhos",
+										"qbMqntef4iTOwWfs"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Carrinho encontrado",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{URL_BASE}}/carrinhos/qbMqntef4iTOwWfg",
+											"host": [
+												"{{URL_BASE}}"
+											],
+											"path": [
+												"carrinhos",
+												"qbMqntef4iTOwWfg"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "Text",
+									"header": [
+										{
+											"key": "access-control-allow-origin",
+											"value": "*"
+										},
+										{
+											"key": "x-dns-prefetch-control",
+											"value": "off"
+										},
+										{
+											"key": "x-frame-options",
+											"value": "SAMEORIGIN"
+										},
+										{
+											"key": "strict-transport-security",
+											"value": "max-age=15552000; includeSubDomains"
+										},
+										{
+											"key": "x-download-options",
+											"value": "noopen"
+										},
+										{
+											"key": "x-content-type-options",
+											"value": "nosniff"
+										},
+										{
+											"key": "x-xss-protection",
+											"value": "1; mode=block"
+										},
+										{
+											"key": "content-type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "x-cloud-trace-context",
+											"value": "9cc46646b35cad3b923dc312c2436d3e;o=1"
+										},
+										{
+											"key": "date",
+											"value": "Tue, 02 Sep 2025 20:05:25 GMT"
+										},
+										{
+											"key": "server",
+											"value": "Google Frontend"
+										},
+										{
+											"key": "Content-Length",
+											"value": "401"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"produtos\": [\n        {\n            \"idProduto\": \"BeeJh5lz3k6kSIzA\",\n            \"quantidade\": 2,\n            \"precoUnitario\": 470\n        },\n        {\n            \"idProduto\": \"K6leHdftCeOJj8BJ\",\n            \"quantidade\": 1,\n            \"precoUnitario\": 5240\n        }\n    ],\n    \"precoTotal\": 6180,\n    \"quantidadeTotal\": 3,\n    \"idUsuario\": \"0uxuPY0cbmQhpEz1\",\n    \"_id\": \"qbMqntef4iTOwWfg\"\n}"
+								},
+								{
+									"name": "Carrinho não encontrado",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{URL_BASE}}/carrinhos/qbMqntef4iTOwWfs",
+											"host": [
+												"{{URL_BASE}}"
+											],
+											"path": [
+												"carrinhos",
+												"qbMqntef4iTOwWfs"
+											]
+										}
+									},
+									"status": "Bad Request",
+									"code": 400,
+									"_postman_previewlanguage": "Text",
+									"header": [
+										{
+											"key": "access-control-allow-origin",
+											"value": "*"
+										},
+										{
+											"key": "x-dns-prefetch-control",
+											"value": "off"
+										},
+										{
+											"key": "x-frame-options",
+											"value": "SAMEORIGIN"
+										},
+										{
+											"key": "strict-transport-security",
+											"value": "max-age=15552000; includeSubDomains"
+										},
+										{
+											"key": "x-download-options",
+											"value": "noopen"
+										},
+										{
+											"key": "x-content-type-options",
+											"value": "nosniff"
+										},
+										{
+											"key": "x-xss-protection",
+											"value": "1; mode=block"
+										},
+										{
+											"key": "content-type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "x-cloud-trace-context",
+											"value": "001abf8234a18526b8338d7af795d836;o=1"
+										},
+										{
+											"key": "date",
+											"value": "Tue, 02 Sep 2025 20:07:34 GMT"
+										},
+										{
+											"key": "server",
+											"value": "Google Frontend"
+										},
+										{
+											"key": "Content-Length",
+											"value": "45"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"message\": \"Carrinho não encontrado\"\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "concluir-compra",
+					"item": [
+						{
+							"name": "Excluir carrinho",
+							"request": {
+								"auth": {
+									"type": "apikey",
+									"apikey": [
+										{
+											"key": "key",
+											"value": "Authorization",
+											"type": "string"
+										},
+										{
+											"key": "value",
+											"value": "{{apiKey}}",
+											"type": "string"
+										},
+										{
+											"key": "in",
+											"value": "header",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{URL_BASE}}/carrinhos/concluir-compra",
+									"host": [
+										"{{URL_BASE}}"
+									],
+									"path": [
+										"carrinhos",
+										"concluir-compra"
+									]
+								},
+								"description": "Ao concluir uma compra o carrinho é excluído.\nO carrinho excluído será o vinculado ao usuário do `token` utilizado.\n"
+							},
+							"response": [
+								{
+									"name": "Token de acesso ausente",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{URL_BASE}}/carrinhos/concluir-compra",
+											"host": [
+												"{{URL_BASE}}"
+											],
+											"path": [
+												"carrinhos",
+												"concluir-compra"
+											]
+										}
+									},
+									"status": "Unauthorized",
+									"code": 401,
+									"_postman_previewlanguage": "Text",
+									"header": [
+										{
+											"key": "access-control-allow-origin",
+											"value": "*"
+										},
+										{
+											"key": "x-dns-prefetch-control",
+											"value": "off"
+										},
+										{
+											"key": "x-frame-options",
+											"value": "SAMEORIGIN"
+										},
+										{
+											"key": "strict-transport-security",
+											"value": "max-age=15552000; includeSubDomains"
+										},
+										{
+											"key": "x-download-options",
+											"value": "noopen"
+										},
+										{
+											"key": "x-content-type-options",
+											"value": "nosniff"
+										},
+										{
+											"key": "x-xss-protection",
+											"value": "1; mode=block"
+										},
+										{
+											"key": "content-type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "x-cloud-trace-context",
+											"value": "db9e6e205f5d4a0a251c20f2c6d43648;o=1"
+										},
+										{
+											"key": "date",
+											"value": "Wed, 03 Sep 2025 18:46:23 GMT"
+										},
+										{
+											"key": "server",
+											"value": "Google Frontend"
+										},
+										{
+											"key": "Content-Length",
+											"value": "103"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"message\": \"Token de acesso ausente, inválido, expirado ou usuário do token não existe mais\"\n}"
+								},
+								{
+									"name": "Não foi encontrado carrinho para esse usuário",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{URL_BASE}}/carrinhos/concluir-compra",
+											"host": [
+												"{{URL_BASE}}"
+											],
+											"path": [
+												"carrinhos",
+												"concluir-compra"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "Text",
+									"header": [
+										{
+											"key": "access-control-allow-origin",
+											"value": "*"
+										},
+										{
+											"key": "x-dns-prefetch-control",
+											"value": "off"
+										},
+										{
+											"key": "x-frame-options",
+											"value": "SAMEORIGIN"
+										},
+										{
+											"key": "strict-transport-security",
+											"value": "max-age=15552000; includeSubDomains"
+										},
+										{
+											"key": "x-download-options",
+											"value": "noopen"
+										},
+										{
+											"key": "x-content-type-options",
+											"value": "nosniff"
+										},
+										{
+											"key": "x-xss-protection",
+											"value": "1; mode=block"
+										},
+										{
+											"key": "content-type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "x-cloud-trace-context",
+											"value": "593eac286ec04bb6a4da9870fa0f0b6b"
+										},
+										{
+											"key": "date",
+											"value": "Wed, 03 Sep 2025 18:47:50 GMT"
+										},
+										{
+											"key": "server",
+											"value": "Google Frontend"
+										},
+										{
+											"key": "Content-Length",
+											"value": "68"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"message\": \"Não foi encontrado carrinho para esse usuário\"\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "cancelar-compra",
+					"item": [
+						{
+							"name": "Excluir carrinho e retornar produtos para estoque",
+							"request": {
+								"auth": {
+									"type": "apikey",
+									"apikey": [
+										{
+											"key": "key",
+											"value": "Authorization",
+											"type": "string"
+										},
+										{
+											"key": "value",
+											"value": "{{apiKey}}",
+											"type": "string"
+										},
+										{
+											"key": "in",
+											"value": "header",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{URL_BASE}}/carrinhos/cancelar-compra",
+									"host": [
+										"{{URL_BASE}}"
+									],
+									"path": [
+										"carrinhos",
+										"cancelar-compra"
+									]
+								},
+								"description": "Ao cancelar uma compra o carrinho é excluído e o estoque dos produtos desse carrinho é reabastecido.\nO carrinho excluído será o vinculado ao usuário do `token` utilizado.\n"
+							},
+							"response": [
+								{
+									"name": "Token de acesso ausente",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{URL_BASE}}/carrinhos/cancelar-compra",
+											"host": [
+												"{{URL_BASE}}"
+											],
+											"path": [
+												"carrinhos",
+												"cancelar-compra"
+											]
+										}
+									},
+									"status": "Unauthorized",
+									"code": 401,
+									"_postman_previewlanguage": "Text",
+									"header": [
+										{
+											"key": "access-control-allow-origin",
+											"value": "*"
+										},
+										{
+											"key": "x-dns-prefetch-control",
+											"value": "off"
+										},
+										{
+											"key": "x-frame-options",
+											"value": "SAMEORIGIN"
+										},
+										{
+											"key": "strict-transport-security",
+											"value": "max-age=15552000; includeSubDomains"
+										},
+										{
+											"key": "x-download-options",
+											"value": "noopen"
+										},
+										{
+											"key": "x-content-type-options",
+											"value": "nosniff"
+										},
+										{
+											"key": "x-xss-protection",
+											"value": "1; mode=block"
+										},
+										{
+											"key": "content-type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "x-cloud-trace-context",
+											"value": "3462c40afaef8b4e2c970e5a624c3e9c;o=1"
+										},
+										{
+											"key": "date",
+											"value": "Wed, 03 Sep 2025 18:45:50 GMT"
+										},
+										{
+											"key": "server",
+											"value": "Google Frontend"
+										},
+										{
+											"key": "Content-Length",
+											"value": "103"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"message\": \"Token de acesso ausente, inválido, expirado ou usuário do token não existe mais\"\n}"
+								},
+								{
+									"name": "Registro excluído com sucesso",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{URL_BASE}}/carrinhos/cancelar-compra",
+											"host": [
+												"{{URL_BASE}}"
+											],
+											"path": [
+												"carrinhos",
+												"cancelar-compra"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "Text",
+									"header": [
+										{
+											"key": "access-control-allow-origin",
+											"value": "*"
+										},
+										{
+											"key": "x-dns-prefetch-control",
+											"value": "off"
+										},
+										{
+											"key": "x-frame-options",
+											"value": "SAMEORIGIN"
+										},
+										{
+											"key": "strict-transport-security",
+											"value": "max-age=15552000; includeSubDomains"
+										},
+										{
+											"key": "x-download-options",
+											"value": "noopen"
+										},
+										{
+											"key": "x-content-type-options",
+											"value": "nosniff"
+										},
+										{
+											"key": "x-xss-protection",
+											"value": "1; mode=block"
+										},
+										{
+											"key": "content-type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "x-cloud-trace-context",
+											"value": "0d15bd6af77b383657b1472f0a7b2ed8;o=1"
+										},
+										{
+											"key": "date",
+											"value": "Wed, 03 Sep 2025 18:47:23 GMT"
+										},
+										{
+											"key": "server",
+											"value": "Google Frontend"
+										},
+										{
+											"key": "Content-Length",
+											"value": "86"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"message\": \"Registro excluído com sucesso. Estoque dos produtos reabastecido\"\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Listar carrinhos cadastrados",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {",
+									"    pm.expect(pm.response.code).to.equal(200);",
+									"});",
+									"",
+									"",
+									"pm.test(\"Response contains required fields\", function () {",
+									"    const responseData = pm.response.json();",
+									"",
+									"    pm.expect(responseData).to.be.an('object');",
+									"    pm.expect(responseData).to.have.all.keys('quantidade', 'carrinhos');",
+									"});",
+									"",
+									"",
+									"pm.test(\"Carrinhos should be an array\", function () {",
+									"    const responseData = pm.response.json();",
+									"    ",
+									"    pm.expect(responseData).to.be.an('object');",
+									"    pm.expect(responseData.carrinhos).to.be.an('array');",
+									"});",
+									"",
+									"",
+									"pm.test(\"Each product in 'produtos' has valid fields\", function () {",
+									"    const responseData = pm.response.json();",
+									"    ",
+									"    pm.expect(responseData).to.be.an('object');",
+									"    pm.expect(responseData.carrinhos).to.be.an('array').that.is.not.empty;",
+									"",
+									"    responseData.carrinhos.forEach(carrinho => {",
+									"        pm.expect(carrinho).to.have.property('produtos').that.is.an('array').that.is.not.empty;",
+									"",
+									"        carrinho.produtos.forEach(produto => {",
+									"            pm.expect(produto).to.have.property('idProduto').that.is.a('string').and.is.not.empty;",
+									"            pm.expect(produto).to.have.property('quantidade').that.is.a('number').and.is.at.least(0);",
+									"            pm.expect(produto).to.have.property('precoUnitario').that.is.a('number').and.is.at.least(0);",
+									"        });",
+									"    });",
+									"});",
+									"",
+									"",
+									"pm.test(\"Validate that 'precoTotal' and 'quantidadeTotal' are non-negative numbers\", function () {",
+									"    const responseData = pm.response.json();",
+									"    ",
+									"    pm.expect(responseData).to.be.an('object');",
+									"    responseData.carrinhos.forEach(function(carrinho) {",
+									"        pm.expect(carrinho.precoTotal).to.be.a('number').and.to.be.at.least(0);",
+									"        pm.expect(carrinho.quantidadeTotal).to.be.a('number').and.to.be.at.least(0);",
+									"    });",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{URL_BASE}}/carrinhos",
+							"host": [
+								"{{URL_BASE}}"
+							],
+							"path": [
+								"carrinhos"
+							]
+						},
+						"description": "Os carrinhos retornados são únicos por usuário"
+					},
+					"response": [
+						{
+							"name": "Listar carrinhos cadastrados",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{URL_BASE}}/carrinhos",
+									"host": [
+										"{{URL_BASE}}"
+									],
+									"path": [
+										"carrinhos"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "Text",
+							"header": [
+								{
+									"key": "access-control-allow-origin",
+									"value": "*"
+								},
+								{
+									"key": "x-dns-prefetch-control",
+									"value": "off"
+								},
+								{
+									"key": "x-frame-options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "strict-transport-security",
+									"value": "max-age=15552000; includeSubDomains"
+								},
+								{
+									"key": "x-download-options",
+									"value": "noopen"
+								},
+								{
+									"key": "x-content-type-options",
+									"value": "nosniff"
+								},
+								{
+									"key": "x-xss-protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "content-type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "x-cloud-trace-context",
+									"value": "227cac5416f833d79ec59f9d99cb26d9"
+								},
+								{
+									"key": "date",
+									"value": "Wed, 03 Sep 2025 18:42:57 GMT"
+								},
+								{
+									"key": "server",
+									"value": "Google Frontend"
+								},
+								{
+									"key": "Content-Length",
+									"value": "1145"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"quantidade\": 2,\n    \"carrinhos\": [\n        {\n            \"produtos\": [\n                {\n                    \"idProduto\": \"BeeJh5lz3k6kSIzA\",\n                    \"quantidade\": 2,\n                    \"precoUnitario\": 470\n                },\n                {\n                    \"idProduto\": \"K6leHdftCeOJj8BJ\",\n                    \"quantidade\": 1,\n                    \"precoUnitario\": 5240\n                }\n            ],\n            \"precoTotal\": 6180,\n            \"quantidadeTotal\": 3,\n            \"idUsuario\": \"0uxuPY0cbmQhpEz1\",\n            \"_id\": \"qbMqntef4iTOwWfg\"\n        },\n        {\n            \"produtos\": [\n                {\n                    \"idProduto\": \"CwwmhINyP1CLLTjG\",\n                    \"quantidade\": 10,\n                    \"precoUnitario\": 111\n                },\n                {\n                    \"idProduto\": \"BeeJh5lz3k6kSIzA\",\n                    \"quantidade\": 20,\n                    \"precoUnitario\": 470\n                }\n            ],\n            \"precoTotal\": 10510,\n            \"quantidadeTotal\": 30,\n            \"idUsuario\": \"XErZ0Xh6wsk6wzbU\",\n            \"_id\": \"s9yiTJVrIqvoEPyh\"\n        }\n    ]\n}"
+						}
+					]
+				},
+				{
+					"name": "Cadastrar carrinho",
+					"request": {
+						"auth": {
+							"type": "apikey",
+							"apikey": [
+								{
+									"key": "key",
+									"value": "Authorization",
+									"type": "string"
+								},
+								{
+									"key": "value",
+									"value": "{{apiKey}}",
+									"type": "string"
+								},
+								{
+									"key": "in",
+									"value": "header",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"produtos\": [\n    {\n      \"idProduto\": \"0r32EId1awRlYcLY\",\n      \"quantidade\": 6\n    },\n    {\n      \"idProduto\": \"72VIBmss9fNwJlvs\",\n      \"quantidade\": 1\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"headerFamily": "json",
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL_BASE}}/carrinhos",
+							"host": [
+								"{{URL_BASE}}"
+							],
+							"path": [
+								"carrinhos"
+							]
+						},
+						"description": "O carrinho é vinculado ao usuário do token enviado no header `Authorization`, sendo possível cadastrar apenas 1 carrinho por usuário.\nAo cadastrar carrinho com sucesso é feita a redução da quantidade no cadastro de cada produto inserido no carrinho.\n"
+					},
+					"response": [
+						{
+							"name": "Token de acesso ausente, inválido, expirado ou usuário do token não existe mais",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"produtos\": {\n    \"idProduto\": \"Peixe\",\n    \"quantidade\": 4444\n  }\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL_BASE}}/carrinhos",
+									"host": [
+										"{{URL_BASE}}"
+									],
+									"path": [
+										"carrinhos"
+									]
+								}
+							},
+							"status": "Unauthorized",
+							"code": 401,
+							"_postman_previewlanguage": "Text",
+							"header": [
+								{
+									"key": "access-control-allow-origin",
+									"value": "*"
+								},
+								{
+									"key": "x-dns-prefetch-control",
+									"value": "off"
+								},
+								{
+									"key": "x-frame-options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "strict-transport-security",
+									"value": "max-age=15552000; includeSubDomains"
+								},
+								{
+									"key": "x-download-options",
+									"value": "noopen"
+								},
+								{
+									"key": "x-content-type-options",
+									"value": "nosniff"
+								},
+								{
+									"key": "x-xss-protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "content-type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "x-cloud-trace-context",
+									"value": "f9f63c4bfb608b33c127e8db7290dcb7"
+								},
+								{
+									"key": "date",
+									"value": "Tue, 02 Sep 2025 20:00:19 GMT"
+								},
+								{
+									"key": "server",
+									"value": "Google Frontend"
+								},
+								{
+									"key": "Content-Length",
+									"value": "103"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Token de acesso ausente, inválido, expirado ou usuário do token não existe mais\"\n}"
+						},
+						{
+							"name": "Cadastrado com sucesso",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"produtos\": [\n    {\n      \"idProduto\": \"CwwmhINyP1CLLTjG\",\n      \"quantidade\": 10\n    },\n    {\n      \"idProduto\": \"BeeJh5lz3k6kSIzA\",\n      \"quantidade\": 20\n    }\n  ]\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL_BASE}}/carrinhos",
+									"host": [
+										"{{URL_BASE}}"
+									],
+									"path": [
+										"carrinhos"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "Text",
+							"header": [
+								{
+									"key": "access-control-allow-origin",
+									"value": "*"
+								},
+								{
+									"key": "x-dns-prefetch-control",
+									"value": "off"
+								},
+								{
+									"key": "x-frame-options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "strict-transport-security",
+									"value": "max-age=15552000; includeSubDomains"
+								},
+								{
+									"key": "x-download-options",
+									"value": "noopen"
+								},
+								{
+									"key": "x-content-type-options",
+									"value": "nosniff"
+								},
+								{
+									"key": "x-xss-protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "content-type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "x-cloud-trace-context",
+									"value": "64d48421c8dfe4f7c2fc082546c7b39b"
+								},
+								{
+									"key": "date",
+									"value": "Wed, 03 Sep 2025 18:41:25 GMT"
+								},
+								{
+									"key": "server",
+									"value": "Google Frontend"
+								},
+								{
+									"key": "Content-Length",
+									"value": "82"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Cadastro realizado com sucesso\",\n    \"_id\": \"s9yiTJVrIqvoEPyh\"\n}"
+						},
+						{
+							"name": "Não é permitido ter mais de 1 carrinho",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"produtos\": [\n    {\n      \"idProduto\": \"CwwmhINyP1CLLTjG\",\n      \"quantidade\": 10\n    },\n    {\n      \"idProduto\": \"BeeJh5lz3k6kSIzA\",\n      \"quantidade\": 20\n    }\n  ]\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL_BASE}}/carrinhos",
+									"host": [
+										"{{URL_BASE}}"
+									],
+									"path": [
+										"carrinhos"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "Text",
+							"header": [
+								{
+									"key": "access-control-allow-origin",
+									"value": "*"
+								},
+								{
+									"key": "x-dns-prefetch-control",
+									"value": "off"
+								},
+								{
+									"key": "x-frame-options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "strict-transport-security",
+									"value": "max-age=15552000; includeSubDomains"
+								},
+								{
+									"key": "x-download-options",
+									"value": "noopen"
+								},
+								{
+									"key": "x-content-type-options",
+									"value": "nosniff"
+								},
+								{
+									"key": "x-xss-protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "content-type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "x-cloud-trace-context",
+									"value": "f22bdadf836e72ccaad75bd77a28113f;o=1"
+								},
+								{
+									"key": "date",
+									"value": "Wed, 03 Sep 2025 18:42:03 GMT"
+								},
+								{
+									"key": "server",
+									"value": "Google Frontend"
+								},
+								{
+									"key": "Content-Length",
+									"value": "61"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Não é permitido ter mais de 1 carrinho\"\n}"
+						}
+					]
+				}
+			],
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							"console.log(pm.info.requestName)"
+						]
+					}
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Testes globais",
+					"pm.test(\"Status code é válido (200,201,204,400,401,403)\", function () {",
+					"    pm.expect([200,201,204,400,401,403]).to.include(pm.response.code);",
+					"});",
+					"",
+					"pm.test(\"Resposta não está vazia\", function () {",
+					"    pm.expect(pm.response.text()).to.not.be.empty;",
+					"});",
+					"",
+					"pm.test(\"Tempo de resposta < 2s\", function () {",
+					"    pm.expect(pm.response.responseTime).to.be.below(2000);",
+					"});",
+					"",
+					"pm.test(\"Content-Type é JSON\", function () {",
+					"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+					"});"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "//localhost:3000",
+			"disabled": true
+		},
+		{
+			"key": "apiKey",
+			"value": ""
+		},
+		{
+			"key": "token",
+			"value": ""
+		},
+		{
+			"key": "tokenSemBearer",
+			"value": ""
+		}
+	]
+}
